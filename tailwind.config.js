@@ -42,7 +42,7 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['"Satoshi"', 'sans-serif'],
+        sans: ['"Cabinet Grotesk"', 'sans-serif'],
         heading: ['"Cabinet Grotesk"', 'sans-serif'],
         display: ['"Cabinet Grotesk"', 'sans-serif'],
       },
