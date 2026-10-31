@@ -42,18 +42,9 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['"Cabinet Grotesk"', 'sans-serif'],
+        sans: ['"Satoshi"', 'sans-serif'],
         heading: ['"Cabinet Grotesk"', 'sans-serif'],
         display: ['"Cabinet Grotesk"', 'sans-serif'],
-      },
-      fontWeight: {
-        light: '400',
-        normal: '500',
-        medium: '600',
-        semibold: '700',
-        bold: '800',
-        extrabold: '900',
-        black: '900',
       },
       letterSpacing: {
         tighter: '-0.04em',
