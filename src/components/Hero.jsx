@@ -62,10 +62,10 @@ export default function Hero({ onOpenContact }) {
                 isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
               }`}
             >
-              <h1 className="font-heading text-4xl sm:text-5xl lg:text-[48px] xl:text-[54px] 2xl:text-[60px] font-extrabold tracking-tight text-slate-900 leading-[1.08]">
+              <h1 className="font-heading text-4xl sm:text-5xl lg:text-[48px] xl:text-[54px] 2xl:text-[60px] font-black tracking-tight text-slate-900 leading-[1.08]">
                 {siteData.hero.headlineLine1}
               </h1>
-              <h1 className="font-heading text-4xl sm:text-5xl lg:text-[48px] xl:text-[54px] 2xl:text-[60px] font-extrabold tracking-tight text-brand-600 leading-[1.08]">
+              <h1 className="font-heading text-4xl sm:text-5xl lg:text-[48px] xl:text-[54px] 2xl:text-[60px] font-black tracking-tight text-brand-600 leading-[1.08]">
                 {siteData.hero.headlineLine2}
               </h1>
             </div>
