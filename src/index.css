@@ -5,10 +5,19 @@
 @layer base {
   body {
     font-family: 'Cabinet Grotesk', system-ui, -apple-system, sans-serif;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Cabinet Grotesk', system-ui, -apple-system, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  strong, b {
+    font-weight: 800;
   }
 }
 
