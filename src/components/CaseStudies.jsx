@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, CheckCircle2, ShieldCheck, Activity } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import ScrollReveal from './common/ScrollReveal';
 import CustomButton from './ui/CustomButton';
@@ -19,10 +19,6 @@ export default function CaseStudies({ onOpenContact }) {
         <ScrollReveal direction="up" delay={0}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-8 sm:mb-10 text-left">
             <div className="lg:col-span-7 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-brand-800 font-sans text-xs font-semibold tracking-wider uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-brand-600"></span>
-                Real-World Projects
-              </div>
               <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
                 REAL PROJECTS. <br className="hidden sm:inline" />
                 <span className="text-brand-600">REAL BUSINESS RESULTS.</span>
@@ -70,10 +66,6 @@ export default function CaseStudies({ onOpenContact }) {
                 <span className="text-slate-500">•</span>
                 <span className="text-xs text-slate-300 font-medium">{activeCase.client}</span>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-brand-950/80 border border-brand-800 text-[11px] font-semibold text-brand-300 uppercase tracking-wider">
-                <Activity className="w-3 h-3 text-brand-400" />
-                <span>{activeCase.badge}</span>
-              </div>
             </div>
 
             {/* Content Body Grid */}
@@ -92,11 +84,11 @@ export default function CaseStudies({ onOpenContact }) {
                   </div>
 
                   {/* Challenge Box */}
-                  <div className="p-4 rounded-2xl bg-amber-50/50 border border-amber-200/80">
-                    <div className="font-sans text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">
+                  <div className="p-5 rounded-2xl bg-amber-100/80 border border-amber-300 border-l-4 border-l-amber-500 shadow-sm">
+                    <div className="font-sans text-xs font-extrabold uppercase tracking-wider text-amber-950 mb-1.5">
                       The Problem They Faced
                     </div>
-                    <p className="font-sans text-xs text-amber-950 leading-relaxed">
+                    <p className="font-sans text-xs sm:text-sm font-medium text-amber-950 leading-relaxed">
                       {activeCase.challenge}
                     </p>
                   </div>
@@ -130,8 +122,8 @@ export default function CaseStudies({ onOpenContact }) {
                   </div>
                 </div>
 
-                {/* Right 5 Columns: Measurable Metrics & Assurance */}
-                <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
+                {/* Right 5 Columns: Measurable Metrics */}
+                <div className="lg:col-span-5 space-y-6">
                   
                   {/* Metric Cards Grid */}
                   <div className="space-y-3 font-sans">
@@ -153,20 +145,6 @@ export default function CaseStudies({ onOpenContact }) {
                           </div>
                         </div>
                       ))}
-                    </div>
-                  </div>
-
-                  {/* Client Guarantee Callout */}
-                  <div className="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-200/80 space-y-3 font-sans">
-                    <div className="flex items-center gap-2 text-xs font-bold text-emerald-900">
-                      <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                      <span className="font-heading font-bold">Full Ownership &amp; Friendly Support</span>
-                    </div>
-                    <p className="font-sans text-xs text-slate-600 leading-relaxed">
-                      You own your software and business data completely. We provide full setup, comprehensive staff training, and dependable ongoing support whenever you need assistance.
-                    </p>
-                    <div className="pt-1 text-[11px] font-semibold text-brand-700 uppercase tracking-wider">
-                      Complete Software Ownership • Staff Training • Ongoing Support
                     </div>
                   </div>
 

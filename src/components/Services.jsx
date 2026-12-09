@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, AppWindow, LayoutDashboard, RefreshCw, Layers, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import ScrollReveal from './common/ScrollReveal';
 
 export default function Services({ onOpenContact }) {
   const [expandedService, setExpandedService] = useState(0);
-  const icons = [AppWindow, LayoutDashboard, RefreshCw, Layers];
 
   return (
     <section 
@@ -18,10 +17,6 @@ export default function Services({ onOpenContact }) {
           
           {/* Left Column: Fixed / Sticky Information */}
           <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left space-y-6">
-            <div className="font-sans text-xs font-semibold tracking-wider text-brand-700 uppercase">
-              {siteData.services.eyebrow}
-            </div>
-
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
               SIMPLE DIGITAL TOOLS <br />
               <span className="text-brand-600">TO REPLACE PAPERWORK.</span>
@@ -30,22 +25,6 @@ export default function Services({ onOpenContact }) {
             <p className="font-sans text-slate-600 text-base leading-relaxed">
               {siteData.services.description}
             </p>
-
-            <div className="p-6 rounded-2xl bg-petrol-50/70 border border-petrol-100 text-left space-y-4">
-              <div className="font-heading text-xs font-bold uppercase tracking-wider text-petrol-900">
-                Our Simple Promise
-              </div>
-              <p className="font-sans text-xs text-slate-600 leading-relaxed">
-                We design every tool around your real-world routines. You get straightforward software your staff will easily adopt, hands-on training, and full ownership with zero monthly vendor lock-in.
-              </p>
-              <button
-                onClick={() => onOpenContact()}
-                className="inline-flex items-center gap-2 font-sans text-xs font-bold text-brand-700 hover:text-brand-900 group"
-              >
-                <span>Tell us about your project</span>
-                <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </button>
-            </div>
           </ScrollReveal>
 
           {/* Right Column: Expandable Service List */}
@@ -53,7 +32,6 @@ export default function Services({ onOpenContact }) {
             <div className="divide-y divide-slate-200">
             {siteData.services.list.map((service, index) => {
               const isExpanded = expandedService === index;
-              const IconComponent = icons[index % icons.length];
 
               return (
                 <div 
@@ -62,22 +40,15 @@ export default function Services({ onOpenContact }) {
                   onClick={() => setExpandedService(isExpanded ? -1 : index)}
                 >
                   <div className="flex items-center justify-between text-left">
-                    <div className="flex items-center gap-3.5">
-                      <div className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all ${
-                        isExpanded ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600 group-hover:bg-slate-200'
+                    <div>
+                      <h3 className={`font-heading text-lg sm:text-xl font-bold tracking-tight transition-colors ${
+                        isExpanded ? 'text-brand-600' : 'text-slate-900 group-hover:text-petrol-800'
                       }`}>
-                        <IconComponent className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <h3 className={`font-heading text-lg sm:text-xl font-bold tracking-tight transition-colors ${
-                          isExpanded ? 'text-brand-600' : 'text-slate-900 group-hover:text-petrol-800'
-                        }`}>
-                          {service.title}
-                        </h3>
-                        <p className="font-sans text-xs text-slate-500 mt-0.5">
-                          {service.tagline}
-                        </p>
-                      </div>
+                        {service.title}
+                      </h3>
+                      <p className="font-sans text-xs text-slate-500 mt-0.5">
+                        {service.tagline}
+                      </p>
                     </div>
 
                     <div className="flex items-center gap-3">

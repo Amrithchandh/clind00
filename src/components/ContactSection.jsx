@@ -81,9 +81,6 @@ export default function ContactSection() {
           {/* Left Column: Heading and Direct Reach */}
           <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left space-y-8">
             <div className="space-y-3">
-              <div className="font-sans text-xs font-semibold tracking-wider text-brand-400 uppercase">
-                {siteData.ctaSection.eyebrow}
-              </div>
               <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
                 READY TO REPLACE <br />
                 PAPERWORK &amp; <br />
@@ -181,13 +178,10 @@ export default function ContactSection() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div className="pb-3 border-b border-slate-100">
                   <h3 className="font-heading text-xl font-bold tracking-tight text-slate-900">
                     Get in Touch
                   </h3>
-                  <span className="font-sans text-xs text-brand-700 font-semibold bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 uppercase tracking-wider">
-                    Free Consultation
-                  </span>
                 </div>
 
                 {/* Form fields: Name & Business */}

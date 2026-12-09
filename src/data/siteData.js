@@ -14,28 +14,21 @@ export const siteData = {
   },
   navLinks: [
     { label: "Overview", href: "#hero" },
+    { label: "About Us", href: "#about" },
     { label: "What We Do", href: "#services" },
     { label: "Who We Help", href: "#solutions" },
     { label: "Our Work", href: "#case-studies" },
     { label: "How We Work", href: "#process" },
-    { label: "About Us", href: "#about" },
     { label: "Contact", href: "#contact" },
   ],
   hero: {
-    eyebrow: "SIMPLE SOFTWARE & PORTALS FOR BUSINESSES",
     headlineLine1: "CUSTOM SOFTWARE BUILT FOR THE WAY",
     headlineLine2: "YOUR BUSINESS ACTUALLY WORKS.",
     description: "Clarivens IT Solutions LLP builds easy-to-use web applications, internal dashboards, and digital tools that help businesses replace paperwork and save daily working hours.",
     ctaPrimary: "Get in Touch",
     ctaSecondary: "See Our Solutions",
-    trustBadges: [
-      { title: "No Complicated Tech Jargon", desc: "We speak plain English, not confusing code" },
-      { title: "100% Owned by You", desc: "You own your software and data with zero vendor lock-in" },
-      { title: "Direct Support From Day One", desc: "Speak directly with the team who built your tool" }
-    ]
   },
   services: {
-    eyebrow: "WHAT WE DO",
     headline: "SIMPLE DIGITAL TOOLS TO REPLACE MESSY PAPERWORK.",
     description: "We don't build bloated software full of buttons you don't need. We build 3 practical everyday solutions designed around how your team actually works.",
     list: [
@@ -81,7 +74,6 @@ export const siteData = {
     ]
   },
   prioritySectors: {
-    eyebrow: "WHO WE HELP",
     headline: "PRACTICAL SOLUTIONS FOR GROWING BUSINESSES.",
     description: "We help institutions, workshops, and business owners replace manual chaos with reliable, everyday software.",
     sectors: [
@@ -144,7 +136,6 @@ export const siteData = {
         { value: "Zero", label: "Payroll Disputes", detail: "Transparent attendance records agreed upon by staff" }
       ],
       techStack: ["Web Portal", "Attendance Sync", "Excel/PDF Export"],
-      badge: "Real-World Project"
     },
     {
       id: "automobile-dispatch",
@@ -166,11 +157,9 @@ export const siteData = {
         { value: "18%", label: "Increase in Daily Capacity", detail: "Better bay scheduling opened up additional slots" }
       ],
       techStack: ["Tablet App", "Visual Board", "SMS Notifications"],
-      badge: "Real-World Project"
     }
   ],
   process: {
-    eyebrow: "HOW WE WORK",
     headline: "A SIMPLE 3-STEP COLLABORATION.",
     description: "Building software doesn't need to be intimidating. We work with you in 3 straightforward human steps.",
     phases: [
@@ -195,15 +184,8 @@ export const siteData = {
     ]
   },
   about: {
-    eyebrow: "ABOUT US",
     headline: "DEPENDABLE SOFTWARE WITHOUT THE HEADACHE.",
     copy: "Clarivens IT Solutions LLP is an independent IT consultancy based in Kerala, India. We design dependable, straightforward digital systems and custom web tools that help businesses replace paperwork and save daily working hours. Our mission is to deliver practical, easy-to-use software without unnecessary costs, subscription traps, or technical complexity.",
-    stats: [
-      { value: "100%", label: "Owned by You" },
-      { value: "Direct", label: "Developer Access" },
-      { value: "Simple", label: "No Tech Jargon" },
-      { value: "Zero", label: "Monthly Per-Seat Fees" }
-    ],
     principles: [
       {
         title: "No Complicated Tech Jargon",
@@ -220,7 +202,6 @@ export const siteData = {
     ]
   },
   ctaSection: {
-    eyebrow: "GET IN TOUCH",
     headline: "READY TO REPLACE PAPERWORK AND SPREADSHEETS?",
     description: "Tell us what's slowing your team down. We'll listen, share practical ideas, and provide a clear quote—free of charge and without any pressure.",
     buttonText: "Get in Touch"

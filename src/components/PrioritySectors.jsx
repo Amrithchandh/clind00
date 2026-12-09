@@ -1,11 +1,9 @@
 import React from 'react';
-import { GraduationCap, Wrench, Briefcase, CheckCircle2, ArrowRight } from 'lucide-react';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import ScrollReveal from './common/ScrollReveal';
 
 export default function PrioritySectors({ onOpenContact }) {
-  const sectorIcons = [GraduationCap, Wrench, Briefcase];
-
   return (
     <section 
       id="solutions" 
@@ -17,9 +15,6 @@ export default function PrioritySectors({ onOpenContact }) {
         <ScrollReveal direction="up" delay={0}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-10 sm:mb-12 text-left">
             <div className="lg:col-span-7 space-y-3">
-              <div className="font-sans text-xs font-semibold tracking-wider text-brand-700 uppercase">
-                {siteData.prioritySectors.eyebrow}
-              </div>
               <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
                 PRACTICAL SOLUTIONS FOR <br className="hidden sm:inline" />
                 <span className="text-brand-600">GROWING BUSINESSES.</span>
@@ -36,18 +31,10 @@ export default function PrioritySectors({ onOpenContact }) {
         {/* Priority Sectors Grid: 3 Industry Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {siteData.prioritySectors.sectors.map((sector, idx) => {
-            const Icon = sectorIcons[idx % sectorIcons.length];
-
             return (
               <ScrollReveal key={sector.id} direction="up" delay={idx * 60} className="h-full">
                 <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 sm:p-7 flex flex-col justify-between text-left h-full hover:shadow-md transition-shadow">
                   <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center justify-center">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                    </div>
-
                     <h3 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-slate-900 mb-2">
                       {sector.title}
                     </h3>

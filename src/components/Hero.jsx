@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowUpRight, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import HeroDashboardPreview from './HeroDashboardPreview';
 import CustomButton from './ui/CustomButton';
@@ -44,18 +44,6 @@ export default function Hero({ onOpenContact }) {
           {/* Left Column: Value Proposition & Scope */}
           <div className="lg:col-span-6 xl:col-span-6 space-y-5 text-left">
             
-            {/* Eyebrow badge */}
-            <div 
-              className={`transform-gpu transition-all duration-500 ease-out ${
-                isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
-              }`}
-            >
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-brand-800 font-sans text-xs font-semibold tracking-wider uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-brand-600"></span>
-                {siteData.hero.eyebrow}
-              </div>
-            </div>
-
             {/* Main Headline */}
             <div 
               className={`space-y-1 transform-gpu transition-all duration-500 ease-out delay-100 ${
@@ -107,25 +95,6 @@ export default function Hero({ onOpenContact }) {
               >
                 {siteData.hero.ctaSecondary}
               </CustomButton>
-            </div>
-
-            {/* 3 Clear Trust Badges */}
-            <div 
-              className={`pt-6 border-t border-slate-200/90 grid grid-cols-1 sm:grid-cols-3 gap-4 transform-gpu transition-all duration-500 ease-out delay-400 ${
-                isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-              }`}
-            >
-              {siteData.hero.trustBadges.map((badge) => (
-                <div key={badge.title} className="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                  <div className="flex items-center gap-1.5 text-slate-900 font-heading font-bold text-xs sm:text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-brand-600 flex-shrink-0" />
-                    <span>{badge.title}</span>
-                  </div>
-                  <p className="font-sans text-[11px] text-slate-500 mt-1 leading-snug">
-                    {badge.desc}
-                  </p>
-                </div>
-              ))}
             </div>
 
           </div>

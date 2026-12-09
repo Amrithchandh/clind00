@@ -34,20 +34,20 @@ export default function App() {
         {/* Hero Section with Realistic Operations Dashboard Preview */}
         <Hero onOpenContact={() => handleOpenContact()} />
 
-        {/* 01 / What We Do: 4 Everyday Software Solutions */}
+        {/* 01 / About Clarivens: Company Story & Principles */}
+        <AboutClarivens />
+
+        {/* 02 / What We Do: 4 Everyday Software Solutions */}
         <Services onOpenContact={(srv) => handleOpenContact(srv)} />
 
-        {/* 02 / Who We Help: Tailored Industry Solutions */}
+        {/* 03 / Who We Help: Tailored Industry Solutions */}
         <PrioritySectors onOpenContact={(sector) => handleOpenContact(sector)} />
 
-        {/* 03 / Our Work: Real-World Case Studies */}
+        {/* 04 / Our Work: Real-World Case Studies */}
         <CaseStudies onOpenContact={(study) => handleOpenContact(study)} />
 
-        {/* 04 / How We Work: Simple 3-Step Collaboration */}
+        {/* 05 / How We Work: Simple 3-Step Collaboration */}
         <Process />
-
-        {/* 05 / About Clarivens: Company Story & Principles */}
-        <AboutClarivens />
 
         {/* 06 / Tell Us About Your Project: Free Consultation & Inquiry */}
         <ContactSection />

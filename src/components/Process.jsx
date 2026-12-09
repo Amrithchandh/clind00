@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { MessageSquare, Laptop, CheckCircle2, ShieldCheck, HeartHandshake } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import ScrollReveal from './common/ScrollReveal';
 
 export default function Process() {
   const [selectedPhase, setSelectedPhase] = useState(0);
-  const phaseIcons = [MessageSquare, Laptop, HeartHandshake];
 
   return (
     <section 
@@ -20,9 +19,6 @@ export default function Process() {
         <ScrollReveal direction="up" delay={0}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-10 sm:mb-12 text-left">
             <div className="lg:col-span-7 space-y-3">
-              <div className="font-sans text-xs font-semibold tracking-wider text-brand-400 uppercase">
-                {siteData.process.eyebrow}
-              </div>
               <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
                 A SIMPLE, TRANSPARENT <br className="hidden sm:inline" />
                 <span className="text-brand-400">3-STEP PROCESS.</span>
@@ -38,9 +34,8 @@ export default function Process() {
 
         {/* 3-Step Interactive Process Grid */}
         <ScrollReveal direction="up" delay={150}>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             {siteData.process.phases.map((phase, idx) => {
-              const Icon = phaseIcons[idx];
               const isSelected = selectedPhase === idx;
 
               return (
@@ -54,15 +49,10 @@ export default function Process() {
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-4">
+                    <div className="mb-4">
                       <span className="font-sans text-xs font-bold text-brand-400 uppercase tracking-wider">
                         Step {phase.step}
                       </span>
-                      <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
-                        isSelected ? 'bg-brand-500 text-petrol-950 font-bold' : 'bg-petrol-900 text-brand-300'
-                      }`}>
-                        <Icon className="w-4 h-4" />
-                      </div>
                     </div>
 
                     <h3 className="font-heading text-xl font-bold tracking-tight text-white mb-2">
@@ -88,22 +78,6 @@ export default function Process() {
                 </div>
               );
             })}
-          </div>
-        </ScrollReveal>
-
-        {/* Accountability & Guarantee Banner */}
-        <ScrollReveal direction="up" delay={250}>
-          <div className="p-6 rounded-2xl bg-petrol-800/50 border border-petrol-700/60 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-300 text-left font-sans">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
-                <ShieldCheck className="w-4 h-4" />
-              </div>
-              <div>
-                <span className="font-heading font-bold text-white block">Complete Software Ownership</span>
-                <span className="text-slate-300 font-sans">You own 100% of your software and data upon project delivery. No recurring vendor lock-in.</span>
-              </div>
-            </div>
-            <span className="text-brand-300 font-bold whitespace-nowrap uppercase tracking-wider">Plain-English Communication • Direct Support</span>
           </div>
         </ScrollReveal>
 
