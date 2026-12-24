@@ -15,7 +15,7 @@ export default function AboutClarivens() {
           
           {/* Left Column: Narrative & Mission */}
           <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left space-y-4">
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-black leading-[1.15]">
               DEPENDABLE SOFTWARE <br />
               <span className="font-displayGreen font-black text-brand-600">WITHOUT THE HEADACHE.</span>
             </h2>

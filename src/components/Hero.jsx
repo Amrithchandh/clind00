@@ -46,7 +46,7 @@ export default function Hero({ onOpenContact }) {
               isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
             }`}
           >
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[44px] xl:text-[50px] font-bold tracking-tight text-black leading-[1.12]">
               {siteData.hero.headlineLine1}
             </h1>
             <h1 className="font-displayGreen text-3xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-black tracking-tight text-brand-600 leading-[1.1]">
