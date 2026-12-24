@@ -5,7 +5,7 @@ export default function AboutClarivens() {
   return (
     <section
       id="about"
-      className="scroll-mt-16 py-12 sm:py-16 lg:py-20 relative font-sans"
+      className="scroll-mt-16 py-10 sm:py-14 lg:py-16 relative font-sans"
     >
       <div className="relative site-container space-y-6 sm:space-y-8 text-left">
 

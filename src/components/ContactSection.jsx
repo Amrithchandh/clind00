@@ -70,7 +70,7 @@ export default function ContactSection() {
   return (
     <section 
       id="contact" 
-      className="scroll-mt-16 py-12 sm:py-16 lg:py-20 text-white relative font-sans"
+      className="scroll-mt-16 py-10 sm:py-14 lg:py-16 text-white relative font-sans"
     >
 
       <div className="relative site-container">
