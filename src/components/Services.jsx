@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import ScrollReveal from './common/ScrollReveal';
+import SectionBackdrop from './common/SectionBackdrop';
 
 export default function Services({ onOpenContact }) {
   const [expandedService, setExpandedService] = useState(0);
@@ -9,9 +10,10 @@ export default function Services({ onOpenContact }) {
   return (
     <section 
       id="services" 
-      className="py-16 sm:py-20 lg:py-24 bg-[#F8FAFC] border-b border-slate-200/80 relative overflow-hidden font-sans"
+      className="py-16 sm:py-20 lg:py-24 bg-white border-b border-slate-200/80 relative overflow-hidden font-sans"
     >
-      <div className="site-container">
+      <SectionBackdrop variant="lightB" />
+      <div className="relative site-container">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           

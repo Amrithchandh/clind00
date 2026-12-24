@@ -4,6 +4,7 @@ import { siteData } from '../data/siteData';
 import ScrollReveal from './common/ScrollReveal';
 import CustomButton from './ui/CustomButton';
 import CustomAlert from './ui/CustomAlert';
+import SectionBackdrop from './common/SectionBackdrop';
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -72,7 +73,7 @@ export default function ContactSection() {
       id="contact" 
       className="py-14 sm:py-16 lg:py-20 bg-[#0d2226] text-white relative overflow-hidden border-b border-petrol-800 font-sans"
     >
-      <div className="absolute inset-0 bg-tech-grid-dark opacity-20 pointer-events-none"></div>
+      <SectionBackdrop variant="dark" />
 
       <div className="relative site-container">
         

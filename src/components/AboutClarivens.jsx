@@ -1,6 +1,7 @@
 import React from 'react';
 import { siteData } from '../data/siteData';
 import ScrollReveal from './common/ScrollReveal';
+import SectionBackdrop from './common/SectionBackdrop';
 
 export default function AboutClarivens() {
   return (
@@ -8,7 +9,8 @@ export default function AboutClarivens() {
       id="about"
       className="py-16 sm:py-20 lg:py-24 bg-white border-b border-slate-200/80 relative overflow-hidden font-sans"
     >
-      <div className="site-container space-y-10 sm:space-y-12 text-left">
+      <SectionBackdrop variant="lightA" />
+      <div className="relative site-container space-y-10 sm:space-y-12 text-left">
 
         {/* Section Heading */}
         <ScrollReveal direction="up" delay={0}>

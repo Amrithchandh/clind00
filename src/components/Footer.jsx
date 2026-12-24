@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUp, ArrowUpRight, Mail, Phone } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import { LogoMark } from './Navbar';
+import SectionBackdrop from './common/SectionBackdrop';
 
 const LinkedinIcon = ({ className = "w-3.5 h-3.5" }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -24,8 +25,7 @@ export default function Footer({ onOpenContact }) {
 
   return (
     <footer className="bg-[#0c1a1d] text-white border-t border-petrol-900 relative overflow-hidden font-sans">
-      {/* Background Architectural Grid */}
-      <div className="absolute inset-0 bg-tech-grid-dark opacity-15 pointer-events-none"></div>
+      <SectionBackdrop variant="dark" />
 
       <div className="relative site-container pt-12 pb-8">
         

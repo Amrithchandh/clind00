@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import ScrollReveal from './common/ScrollReveal';
+import SectionBackdrop from './common/SectionBackdrop';
 
 export default function PrioritySectors({ onOpenContact }) {
   return (
@@ -9,7 +10,8 @@ export default function PrioritySectors({ onOpenContact }) {
       id="solutions" 
       className="py-16 sm:py-20 lg:py-24 bg-white border-b border-slate-200/80 relative overflow-hidden font-sans"
     >
-      <div className="site-container">
+      <SectionBackdrop variant="lightA" />
+      <div className="relative site-container">
         
         {/* Section Header */}
         <ScrollReveal direction="up" delay={0}>
