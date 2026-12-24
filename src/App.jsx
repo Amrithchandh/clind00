@@ -2,9 +2,7 @@ import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import PrioritySectors from './components/PrioritySectors';
-import CaseStudies from './components/CaseStudies';
 import Services from './components/Services';
-import Process from './components/Process';
 import AboutClarivens from './components/AboutClarivens';
 import ContactSection from './components/ContactSection';
 import ContactModal from './components/ContactModal';
@@ -43,13 +41,7 @@ export default function App() {
         {/* 03 / Who We Help: Tailored Industry Solutions */}
         <PrioritySectors onOpenContact={(sector) => handleOpenContact(sector)} />
 
-        {/* 04 / Our Work: Real-World Case Studies */}
-        <CaseStudies onOpenContact={(study) => handleOpenContact(study)} />
-
-        {/* 05 / How We Work: Simple 3-Step Collaboration */}
-        <Process />
-
-        {/* 06 / Tell Us About Your Project: Free Consultation & Inquiry */}
+        {/* 04 / Tell Us About Your Project: Free Consultation & Inquiry */}
         <ContactSection />
       </main>
 

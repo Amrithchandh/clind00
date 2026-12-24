@@ -7,7 +7,10 @@
     font-family: 'Satoshi', system-ui, -apple-system, sans-serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2 {
+    font-family: 'Orbitron', 'Cabinet Grotesk', system-ui, -apple-system, sans-serif;
+  }
+  h3, h4, h5, h6 {
     font-family: 'Cabinet Grotesk', system-ui, -apple-system, sans-serif;
   }
 }

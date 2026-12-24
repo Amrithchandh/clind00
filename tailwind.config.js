@@ -44,7 +44,8 @@ export default {
       fontFamily: {
         sans: ['"Satoshi"', 'sans-serif'],
         heading: ['"Cabinet Grotesk"', 'sans-serif'],
-        display: ['"Cabinet Grotesk"', 'sans-serif'],
+        display: ['"Orbitron"', '"Cabinet Grotesk"', 'sans-serif'],
+        displayGreen: ['"Encode Sans Expanded"', '"Cabinet Grotesk"', 'sans-serif'],
       },
       letterSpacing: {
         tighter: '-0.04em',

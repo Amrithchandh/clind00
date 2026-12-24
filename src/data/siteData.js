@@ -17,8 +17,6 @@ export const siteData = {
     { label: "About Us", href: "#about" },
     { label: "What We Do", href: "#services" },
     { label: "Who We Help", href: "#solutions" },
-    { label: "Our Work", href: "#case-studies" },
-    { label: "How We Work", href: "#process" },
     { label: "Contact", href: "#contact" },
   ],
   hero: {
@@ -112,74 +110,6 @@ export const siteData = {
           { title: "1-Click PDF Invoicing", desc: "Create and email clean invoices and receipts without manual formatting." }
         ],
         tags: ["Daily Dashboard", "Customer History", "Team Tasks", "1-Click Invoicing"]
-      }
-    ]
-  },
-  caseStudies: [
-    {
-      id: "attendance-suite",
-      client: "Educational Institution (500+ Staff)",
-      industry: "Schools & Colleges",
-      title: "Campus Staff Attendance & Operations Portal",
-      summary: "We built a simple web portal connecting directly to campus attendance devices, replacing unorganized paper registers and manual spreadsheet calculations with instant verification and one-click monthly payroll summaries.",
-      challenge: "The institution's administrative team spent 3 to 4 days at the end of every month collecting paper registers from four campus buildings, manually cross-checking attendance cards and resolving calculation disputes.",
-      architecture: [
-        "Automatic check-in syncing from on-site devices with zero manual punch-card entry",
-        "Simple staff portal where department heads can review and approve leave requests in seconds",
-        "Automated alerts that notify administrators only when an attendance item needs manual review",
-        "One-click monthly summaries exportable to Excel or PDF for payroll processing"
-      ],
-      metrics: [
-        { value: "90%", label: "Less Time on Monthly Attendance", detail: "Down from 4 days of manual work to under an hour" },
-        { value: "500+", label: "Daily Active Staff Members", detail: "Tracked across multiple campus buildings" },
-        { value: "100%", label: "Elimination of Lost Records", detail: "Every attendance record safely stored online" },
-        { value: "Zero", label: "Payroll Disputes", detail: "Transparent attendance records agreed upon by staff" }
-      ],
-      techStack: ["Web Portal", "Attendance Sync", "Excel/PDF Export"],
-    },
-    {
-      id: "automobile-dispatch",
-      client: "Multi-Bay Vehicle Service Center",
-      industry: "Workshops & Service Centers",
-      title: "Automotive Service & Bay Dispatch System",
-      summary: "A practical tablet-friendly workshop system that replaces paper job cards and whiteboard schedules with real-time bay allocation, parts tracking, and automatic customer pickup notifications.",
-      challenge: "Service advisors were constantly running between the reception desk and the garage floor to check vehicle repair status, leading to bay congestion, lost paper job cards, and frustrated customers waiting for phone updates.",
-      architecture: [
-        "Visual workshop board showing active bay status, assigned mechanics, and expected completion times",
-        "Tablet-friendly checklist for mechanics to document inspection items quickly",
-        "Live parts tracking linked directly to the parts room to prevent billing errors",
-        "Automatic customer notifications sent via SMS when vehicle service milestones are completed"
-      ],
-      metrics: [
-        { value: "35%", label: "Faster Vehicle Turnaround", detail: "Average service time reduced by over an hour per car" },
-        { value: "100%", label: "Paperless Job Cards", detail: "Over 450 monthly paper work orders fully digitized" },
-        { value: "Zero", label: "Lost Job Cards", detail: "Complete digital history from vehicle intake to handover" },
-        { value: "18%", label: "Increase in Daily Capacity", detail: "Better bay scheduling opened up additional slots" }
-      ],
-      techStack: ["Tablet App", "Visual Board", "SMS Notifications"],
-    }
-  ],
-  process: {
-    headline: "A SIMPLE 3-STEP COLLABORATION.",
-    description: "Building software doesn't need to be intimidating. We work with you in 3 straightforward human steps.",
-    phases: [
-      {
-        step: "01",
-        title: "Tell Us What's Slowing You Down",
-        summary: "We sit down for a friendly conversation to understand your current daily operations, identify where your team is losing time, and map out a simple solution.",
-        deliverables: ["Clear understanding of your workflow", "Plain-English project scope", "No obligation or pushy sales pitch"]
-      },
-      {
-        step: "02",
-        title: "We Build a Working Preview",
-        summary: "We create a real working prototype early. You and your team get to click around, test the screens, and make adjustments until it feels completely right.",
-        deliverables: ["Real clickable working prototype", "Friendly progress updates", "Refinements based on your feedback"]
-      },
-      {
-        step: "03",
-        title: "Launch & Support",
-        summary: "We set everything up, help import your existing spreadsheets or paperwork, show your team how to use it, and stay available whenever you need help.",
-        deliverables: ["Smooth setup & data migration", "Hands-on staff training", "100% full software ownership"]
       }
     ]
   },

@@ -17,9 +17,9 @@ export default function Services({ onOpenContact }) {
           
           {/* Left Column: Fixed / Sticky Information */}
           <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left space-y-6">
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
               SIMPLE DIGITAL TOOLS <br />
-              <span className="text-brand-600">TO REPLACE PAPERWORK.</span>
+              <span className="font-displayGreen font-black text-brand-600">TO REPLACE PAPERWORK.</span>
             </h2>
 
             <p className="font-sans text-slate-600 text-base leading-relaxed">

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { siteData } from '../data/siteData';
-import HeroDashboardPreview from './HeroDashboardPreview';
 import CustomButton from './ui/CustomButton';
 
 export default function Hero({ onOpenContact }) {
@@ -39,73 +38,59 @@ export default function Hero({ onOpenContact }) {
       ></div>
 
       <div className="relative site-container w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-center">
-          
-          {/* Left Column: Value Proposition & Scope */}
-          <div className="lg:col-span-6 xl:col-span-6 space-y-5 text-left">
+        <div className="max-w-4xl space-y-6 text-left">
             
-            {/* Main Headline */}
-            <div 
-              className={`space-y-1 transform-gpu transition-all duration-500 ease-out delay-100 ${
-                isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-              }`}
-            >
-              <h1 className="font-heading text-4xl sm:text-5xl lg:text-[48px] xl:text-[54px] 2xl:text-[60px] font-extrabold tracking-tight text-slate-900 leading-[1.08]">
-                {siteData.hero.headlineLine1}
-              </h1>
-              <h1 className="font-heading text-4xl sm:text-5xl lg:text-[48px] xl:text-[54px] 2xl:text-[60px] font-extrabold tracking-tight text-brand-600 leading-[1.08]">
-                {siteData.hero.headlineLine2}
-              </h1>
-            </div>
-
-            {/* Supporting Copy */}
-            <p 
-              className={`font-sans text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl transform-gpu transition-all duration-500 ease-out delay-200 ${
-                isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-              }`}
-            >
-              {siteData.hero.description}
-            </p>
-
-            {/* CTAs */}
-            <div 
-              className={`flex flex-wrap items-center gap-3.5 pt-1 transform-gpu transition-all duration-500 ease-out delay-300 ${
-                isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-              }`}
-            >
-              <CustomButton
-                variant="primary"
-                size="lg"
-                onClick={onOpenContact}
-                icon={ArrowRight}
-                className="group px-7 py-3.5 font-heading font-bold shadow-sm"
-              >
-                {siteData.hero.ctaPrimary}
-              </CustomButton>
-
-              <CustomButton
-                variant="secondary"
-                size="lg"
-                onClick={() => {
-                  const el = document.getElementById('services');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
-                icon={ArrowUpRight}
-                className="group px-6 py-3.5 font-heading font-semibold"
-              >
-                {siteData.hero.ctaSecondary}
-              </CustomButton>
-            </div>
-
-          </div>
-
-          {/* Right Column: Realistic Application Preview */}
+          {/* Main Headline */}
           <div 
-            className={`lg:col-span-6 xl:col-span-6 transform-gpu transition-all duration-700 ease-out delay-200 ${
-              isLoaded ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-4 scale-[0.99]'
+            className={`space-y-1.5 transform-gpu transition-all duration-500 ease-out delay-100 ${
+              isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
             }`}
           >
-            <HeroDashboardPreview />
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+              {siteData.hero.headlineLine1}
+            </h1>
+            <h1 className="font-displayGreen text-3xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-black tracking-tight text-brand-600 leading-[1.1]">
+              {siteData.hero.headlineLine2}
+            </h1>
+          </div>
+
+          {/* Supporting Copy */}
+          <p 
+            className={`font-sans text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl transform-gpu transition-all duration-500 ease-out delay-200 ${
+              isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+            }`}
+          >
+            {siteData.hero.description}
+          </p>
+
+          {/* CTAs */}
+          <div 
+            className={`flex flex-wrap items-center gap-3.5 pt-1 transform-gpu transition-all duration-500 ease-out delay-300 ${
+              isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+            }`}
+          >
+            <CustomButton
+              variant="primary"
+              size="lg"
+              onClick={onOpenContact}
+              icon={ArrowRight}
+              className="group px-7 py-3.5 font-heading font-bold shadow-sm"
+            >
+              {siteData.hero.ctaPrimary}
+            </CustomButton>
+
+            <CustomButton
+              variant="secondary"
+              size="lg"
+              onClick={() => {
+                const el = document.getElementById('services');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+              icon={ArrowUpRight}
+              className="group px-6 py-3.5 font-heading font-semibold"
+            >
+              {siteData.hero.ctaSecondary}
+            </CustomButton>
           </div>
 
         </div>
