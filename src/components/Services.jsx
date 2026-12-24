@@ -1,8 +1,7 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import { usePointerSpotlight, useMicroShift } from '../utils/pointerEffects';
-import FlowingLinesCanvas from './common/FlowingLinesCanvas';
 
 function ServiceRow({ service, isExpanded, onToggle, onOpenContact }) {
   const spotlightRef = usePointerSpotlight();
@@ -91,24 +90,13 @@ function ServiceRow({ service, isExpanded, onToggle, onOpenContact }) {
 
 export default function Services({ onOpenContact }) {
   const [expandedService, setExpandedService] = useState(0);
-  const sectionRef = useRef(null);
 
   return (
     <section
-      ref={sectionRef}
       id="services"
-      className="scroll-mt-16 min-h-[calc(100vh-4rem)] min-h-[calc(100svh-4rem)] flex flex-col justify-center py-12 sm:py-16 lg:py-20 relative overflow-hidden font-sans"
+      className="scroll-mt-16 min-h-[calc(100vh-4rem)] min-h-[calc(100svh-4rem)] flex flex-col justify-center py-12 sm:py-16 lg:py-20 relative font-sans"
     >
-      <FlowingLinesCanvas
-        containerRef={sectionRef}
-        centerRatio={0.52}
-        spreadRatio={0.68}
-        maxSpreadPx={420}
-        minOpacity={0.05}
-        maxOpacity={0.28}
-        phaseOffset={2.8}
-      />
-      <div className="relative z-10 site-container">
+      <div className="relative site-container">
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 

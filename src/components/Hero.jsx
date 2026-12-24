@@ -1,20 +1,15 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import CustomButton from './ui/CustomButton';
-import FlowingLinesCanvas from './common/FlowingLinesCanvas';
 
 export default function Hero({ onOpenContact }) {
-  const heroRef = useRef(null);
-
   return (
     <section
-      ref={heroRef}
       id="hero"
-      className="relative overflow-hidden scroll-mt-16 min-h-screen min-h-[100svh] flex items-center py-20 sm:py-24"
+      className="relative scroll-mt-16 min-h-screen min-h-[100svh] flex items-center py-20 sm:py-24"
     >
-      <FlowingLinesCanvas containerRef={heroRef} />
-      <div className="relative z-10 site-container w-full">
+      <div className="relative site-container w-full">
         <div className="max-w-5xl space-y-6 sm:space-y-8 text-left">
 
           {/* Main Headline */}

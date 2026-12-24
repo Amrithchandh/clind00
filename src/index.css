@@ -189,27 +189,6 @@
   animation: modalBackdropIn 160ms ease-out;
 }
 
-@keyframes ambientDrift {
-  0% {
-    transform: translate3d(-40px, -24px, 0) scale(0.96);
-  }
-  50% {
-    transform: translate3d(56px, 28px, 0) scale(1.07);
-  }
-  100% {
-    transform: translate3d(-28px, 44px, 0) scale(1);
-  }
-}
-
-@keyframes backdropWave {
-  0% {
-    transform: translate3d(0, -10px, 0);
-  }
-  100% {
-    transform: translate3d(0, 12px, 0);
-  }
-}
-
 @keyframes curvePulse {
   from {
     stroke-dashoffset: 360;
@@ -219,24 +198,58 @@
   }
 }
 
-.backdrop-glow {
-  animation: ambientDrift 12s ease-in-out infinite alternate;
-  will-change: transform;
+/* Mouse-enter-only interactive backdrop depth & highlights for old UI */
+.backdrop-curve-hover {
+  opacity: 0;
+  stroke-dasharray: 42 318;
+  transition: opacity 280ms ease-out;
 }
 
-.backdrop-glow-reverse {
-  animation: ambientDrift 15s ease-in-out infinite alternate-reverse;
-  will-change: transform;
+.backdrop-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms ease-out;
 }
 
-.backdrop-wave {
-  animation: backdropWave 10s ease-in-out infinite alternate;
-  will-change: transform;
-}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .backdrop-layer-glow {
+    translate: var(--bg-glow-x, 0px) var(--bg-glow-y, 0px);
+    transition: translate 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: translate;
+  }
 
-.backdrop-curve-flow {
-  stroke-dasharray: 28 332;
-  animation: curvePulse 9s linear infinite;
+  .backdrop-layer-svg {
+    translate: var(--bg-svg-x, 0px) var(--bg-svg-y, 0px);
+    transition: translate 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: translate;
+  }
+
+  .backdrop-aura-light {
+    background: radial-gradient(
+      520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(16, 185, 129, 0.09),
+      transparent 70%
+    );
+  }
+
+  .backdrop-aura-dark {
+    background: radial-gradient(
+      520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(52, 211, 153, 0.1),
+      transparent 70%
+    );
+  }
+
+  .backdrop-interactive[data-bg-active="true"] .backdrop-aura {
+    opacity: 1;
+  }
+
+  .backdrop-interactive[data-bg-active="true"] .backdrop-curve-hover {
+    opacity: 1;
+    animation: curvePulse 8s linear infinite;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

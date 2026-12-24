@@ -1,26 +1,13 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { siteData } from '../data/siteData';
-import FlowingLinesCanvas from './common/FlowingLinesCanvas';
 
 export default function AboutClarivens() {
-  const sectionRef = useRef(null);
-
   return (
     <section
-      ref={sectionRef}
       id="about"
-      className="scroll-mt-16 min-h-[calc(100vh-4rem)] min-h-[calc(100svh-4rem)] flex flex-col justify-center py-12 sm:py-16 lg:py-20 relative overflow-hidden font-sans"
+      className="scroll-mt-16 min-h-[calc(100vh-4rem)] min-h-[calc(100svh-4rem)] flex flex-col justify-center py-12 sm:py-16 lg:py-20 relative font-sans"
     >
-      <FlowingLinesCanvas
-        containerRef={sectionRef}
-        centerRatio={0.55}
-        spreadRatio={0.62}
-        maxSpreadPx={380}
-        minOpacity={0.07}
-        maxOpacity={0.32}
-        phaseOffset={1.4}
-      />
-      <div className="relative z-10 site-container space-y-8 sm:space-y-12 text-left">
+      <div className="relative site-container space-y-8 sm:space-y-12 text-left">
 
         {/* Section Heading */}
         <div className="space-y-4">

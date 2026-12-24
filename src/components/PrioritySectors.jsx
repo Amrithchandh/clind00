@@ -1,8 +1,7 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import { usePointerSpotlight, useMicroShift } from '../utils/pointerEffects';
-import FlowingLinesCanvas from './common/FlowingLinesCanvas';
 
 function SectorCard({ sector, spanTabletFull, onOpenContact }) {
   const spotlightRef = usePointerSpotlight();
@@ -51,24 +50,12 @@ function SectorCard({ sector, spanTabletFull, onOpenContact }) {
 }
 
 export default function PrioritySectors({ onOpenContact }) {
-  const sectionRef = useRef(null);
-
   return (
     <section
-      ref={sectionRef}
       id="solutions"
-      className="scroll-mt-16 min-h-[calc(100vh-4rem)] min-h-[calc(100svh-4rem)] flex flex-col justify-center py-12 sm:py-16 lg:py-20 relative overflow-hidden font-sans"
+      className="scroll-mt-16 min-h-[calc(100vh-4rem)] min-h-[calc(100svh-4rem)] flex flex-col justify-center py-12 sm:py-16 lg:py-20 relative font-sans"
     >
-      <FlowingLinesCanvas
-        containerRef={sectionRef}
-        centerRatio={0.52}
-        spreadRatio={0.68}
-        maxSpreadPx={420}
-        minOpacity={0.05}
-        maxOpacity={0.28}
-        phaseOffset={4.2}
-      />
-      <div className="relative z-10 site-container">
+      <div className="relative site-container">
 
         {/* Section Header */}
         <div className="mb-8 sm:mb-10 text-left max-w-3xl space-y-3.5">

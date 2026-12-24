@@ -4,10 +4,8 @@ import { siteData } from '../data/siteData';
 import ScrollReveal from './common/ScrollReveal';
 import CustomButton from './ui/CustomButton';
 import CustomAlert from './ui/CustomAlert';
-import FlowingLinesCanvas from './common/FlowingLinesCanvas';
 
 export default function ContactSection() {
-  const sectionRef = useRef(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -84,21 +82,10 @@ export default function ContactSection() {
 
   return (
     <section 
-      ref={sectionRef}
       id="contact" 
-      className="scroll-mt-16 min-h-[calc(100vh-4rem)] min-h-[calc(100svh-4rem)] flex flex-col justify-center py-12 sm:py-16 text-white relative overflow-hidden font-sans"
+      className="scroll-mt-16 min-h-[calc(100vh-4rem)] min-h-[calc(100svh-4rem)] flex flex-col justify-center py-12 sm:py-16 text-white relative font-sans"
     >
-      <FlowingLinesCanvas
-        containerRef={sectionRef}
-        color="#34d399"
-        centerRatio={0.52}
-        spreadRatio={0.68}
-        maxSpreadPx={420}
-        minOpacity={0.06}
-        maxOpacity={0.3}
-        phaseOffset={5.5}
-      />
-      <div className="relative z-10 site-container">
+      <div className="relative site-container">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           
