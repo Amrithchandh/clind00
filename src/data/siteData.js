@@ -28,13 +28,13 @@ export const siteData = {
   },
   services: {
     headline: "SIMPLE DIGITAL TOOLS TO REPLACE MESSY PAPERWORK.",
-    description: "We build focused, everyday web applications designed around how your team actually works.",
+    description: "We don't build bloated software full of buttons you don't need. We build 3 practical everyday solutions designed around how your team actually works.",
     list: [
       {
         id: "custom-web-apps",
         title: "Custom Web Applications",
-        tagline: "Software tailored to your daily operations.",
-        desc: "Instead of forcing your staff to learn bloated off-the-shelf software, we build clean web tools around how you already run your business, accessible securely on any computer, tablet, or phone.",
+        tagline: "Simple software tailored to your specific daily operations.",
+        desc: "Instead of forcing your staff to learn complicated off-the-shelf software, we build clean web tools designed around how you already run your business—accessible securely on any computer, tablet, or phone.",
         benefits: [
           "Accessible anywhere on phone, tablet, or PC",
           "Clean layout with zero confusing clutter",
