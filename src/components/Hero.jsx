@@ -7,17 +7,17 @@ export default function Hero({ onOpenContact }) {
   return (
     <section
       id="hero"
-      className="relative pt-32 pb-16 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24"
+      className="relative pt-24 pb-12 sm:pt-32 sm:pb-16 lg:pt-40 lg:pb-24"
     >
       <div className="relative site-container w-full">
-        <div className="space-y-6 text-left">
+        <div className="space-y-5 sm:space-y-6 text-left">
 
           {/* Main Headline */}
           <div className="space-y-1.5">
-            <h1 className="font-display text-2xl sm:text-3xl md:text-[32px] lg:text-[34px] xl:text-[40px] font-black tracking-tight text-black leading-[1.15]">
+            <h1 className="font-display text-[22px] sm:text-3xl md:text-[32px] lg:text-[34px] xl:text-[40px] font-black tracking-tight text-black leading-[1.16]">
               {siteData.hero.headlineLine1}
             </h1>
-            <h1 className="font-display text-2xl sm:text-3xl md:text-[32px] lg:text-[34px] xl:text-[40px] font-black tracking-tight text-brand-600 leading-[1.15]">
+            <h1 className="font-display text-[22px] sm:text-3xl md:text-[32px] lg:text-[34px] xl:text-[40px] font-black tracking-tight text-brand-600 leading-[1.16]">
               {siteData.hero.headlineLine2}
             </h1>
           </div>
@@ -26,12 +26,12 @@ export default function Hero({ onOpenContact }) {
           <div className="w-12 h-[3px] bg-brand-600 rounded-full" />
 
           {/* Supporting Copy */}
-          <p className="font-sans text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl">
+          <p className="font-sans text-sm sm:text-base md:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl">
             {siteData.hero.description}
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
             <CustomButton
               variant="emerald"
               size="lg"

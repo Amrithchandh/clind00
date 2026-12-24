@@ -5,13 +5,13 @@ export default function AboutClarivens() {
   return (
     <section
       id="about"
-      className="py-16 sm:py-20 lg:py-24 relative font-sans"
+      className="py-12 sm:py-16 lg:py-24 relative font-sans"
     >
-      <div className="relative site-container space-y-10 sm:space-y-12 text-left">
+      <div className="relative site-container space-y-8 sm:space-y-12 text-left">
 
         {/* Section Heading */}
         <div className="space-y-4">
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-black leading-[1.15] max-w-3xl">
+          <h2 className="font-display text-xl sm:text-3xl lg:text-4xl font-black tracking-tight text-black leading-[1.16] max-w-3xl">
             DEPENDABLE SOFTWARE <br />
             <span className="font-display font-black text-brand-600">WITHOUT THE HEADACHE.</span>
           </h2>
@@ -19,7 +19,7 @@ export default function AboutClarivens() {
         </div>
 
         {/* Clean 3-Column Editorial Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 pt-8 border-t border-slate-200/80">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-12 pt-6 sm:pt-8 border-t border-slate-200/80">
           {siteData.about.principles.map((p, idx) => (
             <div key={p.title} className="space-y-2.5">
               <div className="font-ui text-xs font-bold tracking-widest text-brand-600">

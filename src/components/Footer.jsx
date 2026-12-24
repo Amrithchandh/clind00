@@ -73,7 +73,7 @@ export default function Footer({ onOpenContact }) {
         </div>
 
         {/* Middle Footer: Categorized Links */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-12 border-b border-petrol-800/80 text-left">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 py-10 sm:py-12 border-b border-petrol-800/80 text-left">
           
           <div>
             <div className="font-ui text-xs font-bold tracking-wider text-brand-400 uppercase mb-4">
@@ -197,11 +197,11 @@ export default function Footer({ onOpenContact }) {
         </div>
 
         {/* Lower Footer: Copyright & Metadata */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-medium font-sans">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-medium font-sans text-center sm:text-left">
           <div>
             © 2026 {siteData.brand.name} {siteData.brand.subtitle}. All rights reserved.
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-3">
             <span className="text-slate-400 font-semibold">
               Custom Software &amp; Digital Systems
             </span>

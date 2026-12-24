@@ -71,7 +71,7 @@ export default function ContactSection() {
   return (
     <section 
       id="contact" 
-      className="py-14 sm:py-16 lg:py-20 bg-[#0d2226] text-white relative overflow-hidden border-b border-petrol-800 font-sans"
+      className="py-12 sm:py-16 lg:py-20 bg-[#0d2226] text-white relative overflow-hidden border-b border-petrol-800 font-sans"
     >
       <SectionBackdrop variant="dark" />
 
@@ -80,40 +80,40 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* Left Column: Heading and Direct Reach */}
-          <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left space-y-8">
+          <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left space-y-6 sm:space-y-8">
             <div className="space-y-4">
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-[30px] xl:text-[34px] font-black tracking-tight text-white leading-[1.18]">
+              <h2 className="font-display text-xl sm:text-3xl lg:text-[30px] xl:text-[34px] font-black tracking-tight text-white leading-[1.18]">
                 READY TO REPLACE <br />
                 PAPERWORK &amp; <br />
                 <span className="font-display font-black text-brand-400">SPREADSHEETS?</span>
               </h2>
               <div className="w-12 h-[3px] bg-brand-400 rounded-full" />
-              <p className="font-sans text-slate-300 text-base sm:text-lg leading-relaxed pt-1">
+              <p className="font-sans text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed pt-1">
                 {siteData.ctaSection.description}
               </p>
             </div>
 
             {/* Direct Channels */}
-            <div className="p-6 rounded-2xl bg-petrol-950/70 border border-petrol-800 space-y-4">
+            <div className="p-5 sm:p-6 rounded-2xl bg-petrol-950/70 border border-petrol-800 space-y-4">
               <div className="font-ui text-xs font-bold uppercase tracking-wider text-brand-400">
                 Direct Contact
               </div>
 
               <div className="space-y-3 font-sans text-xs text-slate-300 font-medium">
-                <div className="flex items-center gap-3">
-                  <Mail className="w-4 h-4 text-brand-400" />
-                  <a href={`mailto:${siteData.brand.email}`} className="hover:text-white transition-colors">
+                <div className="flex items-center gap-3 min-w-0">
+                  <Mail className="w-4 h-4 text-brand-400 flex-shrink-0" />
+                  <a href={`mailto:${siteData.brand.email}`} className="hover:text-white transition-colors break-all">
                     {siteData.brand.email}
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Phone className="w-4 h-4 text-brand-400" />
+                  <Phone className="w-4 h-4 text-brand-400 flex-shrink-0" />
                   <a href={`tel:${siteData.brand.phoneRaw}`} className="hover:text-white transition-colors">
                     {siteData.brand.phone}
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <MapPin className="w-4 h-4 text-brand-400" />
+                  <MapPin className="w-4 h-4 text-brand-400 flex-shrink-0" />
                   <span>{siteData.brand.location}</span>
                 </div>
               </div>
@@ -126,9 +126,9 @@ export default function ContactSection() {
 
           {/* Right Column: Working Consultation Form */}
           <ScrollReveal direction="up" delay={150} className="lg:col-span-7">
-            <div className="bg-white text-slate-900 rounded-3xl p-7 sm:p-10 shadow-2xl border border-slate-200 text-left">
+            <div className="bg-white text-slate-900 rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-2xl border border-slate-200 text-left">
             {submitted ? (
-              <div className="py-6 text-center space-y-5 animate-in fade-in duration-200 font-sans">
+              <div className="py-6 text-center space-y-5 font-sans">
                 <CustomAlert 
                   type="success"
                   title="Message Received"
@@ -137,11 +137,11 @@ export default function ContactSection() {
                   Thank you, <strong className="font-semibold text-emerald-950">{formData.name}</strong>. Our team will review your note and reply within 24 business hours.
                 </CustomAlert>
 
-                <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 text-left space-y-3 font-sans">
+                <div className="bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200/80 text-left space-y-3 font-sans">
                   <span className="text-xs uppercase tracking-wider text-slate-500 font-bold block">
                     Your Message Summary
                   </span>
-                  <div className="grid grid-cols-2 gap-4 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                     <div>
                       <span className="text-slate-500 block">Name:</span>
                       <span className="font-semibold text-slate-800">{formData.name}</span>

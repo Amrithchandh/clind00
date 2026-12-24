@@ -72,14 +72,14 @@ export default function Navbar({ onOpenContact }) {
           {/* Brand Logo */}
           <a 
             href="#hero" 
-            className="flex items-center gap-3.5 group focus:outline-none focus:ring-2 focus:ring-brand-500 rounded-md p-1"
+            className="flex items-center gap-2.5 sm:gap-3.5 group focus:outline-none focus:ring-2 focus:ring-brand-500 rounded-md p-1"
           >
-            <LogoMark className="w-9 h-9 transition-transform group-hover:scale-105" />
+            <LogoMark className="w-8 h-8 sm:w-9 sm:h-9 transition-transform group-hover:scale-105" />
             <div className="flex flex-col text-left">
-              <span className="font-heading font-extrabold text-lg tracking-tight text-slate-900 group-hover:text-petrol-800 transition-colors">
+              <span className="font-heading font-extrabold text-base sm:text-lg tracking-tight text-slate-900 group-hover:text-petrol-800 transition-colors">
                 {siteData.brand.name}
               </span>
-              <span className="font-sans text-[10px] font-bold tracking-[0.2em] text-brand-700 uppercase -mt-0.5">
+              <span className="font-sans text-[9px] sm:text-[10px] font-bold tracking-[0.18em] sm:tracking-[0.2em] text-brand-700 uppercase -mt-0.5">
                 {siteData.brand.subtitle}
               </span>
             </div>
@@ -135,7 +135,7 @@ export default function Navbar({ onOpenContact }) {
 
       {/* Mobile Slide-down Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+        <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg max-h-[calc(100vh-4rem)] overflow-y-auto">
           <div className="grid gap-1">
             {siteData.navLinks.map((link) => (
               <a

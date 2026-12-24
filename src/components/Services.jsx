@@ -6,15 +6,15 @@ export default function Services({ onOpenContact }) {
   return (
     <section
       id="services"
-      className="py-16 sm:py-20 lg:py-24 relative font-sans"
+      className="py-12 sm:py-16 lg:py-24 relative font-sans"
     >
       <div className="relative site-container">
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
 
           {/* Left Column */}
-          <div className="lg:col-span-5 text-left space-y-5">
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-[30px] xl:text-[34px] font-black tracking-tight text-black leading-[1.18]">
+          <div className="lg:col-span-5 text-left space-y-4 sm:space-y-5">
+            <h2 className="font-display text-xl sm:text-3xl lg:text-[30px] xl:text-[34px] font-black tracking-tight text-black leading-[1.18]">
               SIMPLE DIGITAL TOOLS <br />
               <span className="font-display font-black text-brand-600">TO REPLACE PAPERWORK.</span>
             </h2>
@@ -27,9 +27,9 @@ export default function Services({ onOpenContact }) {
           </div>
 
           {/* Right Column: Static Service List */}
-          <div className="lg:col-span-7 bg-white/95 rounded-2xl border border-slate-200/90 divide-y divide-slate-200/90 px-5 sm:px-8 shadow-sm">
+          <div className="lg:col-span-7 bg-white/95 rounded-2xl border border-slate-200/90 divide-y divide-slate-200/90 px-4 sm:px-8 shadow-sm">
             {siteData.services.list.map((service, index) => (
-              <div key={service.id} className="py-7 text-left space-y-4">
+              <div key={service.id} className="py-6 sm:py-7 text-left space-y-3.5 sm:space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
                   <div className="space-y-1">
                     <div className="font-ui text-xs font-bold tracking-widest text-brand-600">

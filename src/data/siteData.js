@@ -79,10 +79,10 @@ export const siteData = {
         title: "Schools & Colleges",
         subtitle: "Student records, staff attendance, and simple administrative tools.",
         capabilities: [
-          { title: "Student & Staff Records", desc: "A clean directory of student profiles, parent contacts, and staff details." },
-          { title: "Daily Attendance Tracking", desc: "Fast roll-call and biometric device tracking with zero lost sheets." },
-          { title: "Fee & Payment Records", desc: "Clear tracking of paid and pending fees with automated reminder notices." },
-          { title: "Instant Reports", desc: "Generate printable student reports and attendance summaries in 1 click." }
+          { title: "Student & Staff Records" },
+          { title: "Daily Attendance Tracking" },
+          { title: "Fee & Payment Records" },
+          { title: "Instant Reports" }
         ]
       },
       {
@@ -90,10 +90,10 @@ export const siteData = {
         title: "Workshops & Service Centers",
         subtitle: "Digital job cards, billing, and work-in-progress tracking.",
         capabilities: [
-          { title: "Digital Job Cards", desc: "Service technicians record notes and inspection checklists right on tablets." },
-          { title: "Work-in-Progress Board", desc: "A visual screen showing every job status, assigned technician, and pickup time." },
-          { title: "Parts & Labor Tracking", desc: "Log parts used on each vehicle so invoices calculate automatically." },
-          { title: "Automatic Customer SMS", desc: "Notify customers automatically when their vehicle or machine is ready for pickup." }
+          { title: "Digital Job Cards" },
+          { title: "Work-in-Progress Board" },
+          { title: "Parts & Labor Tracking" },
+          { title: "Automatic Customer SMS" }
         ]
       },
       {
@@ -101,10 +101,10 @@ export const siteData = {
         title: "Growing Businesses",
         subtitle: "Custom internal tools to replace messy spreadsheets.",
         capabilities: [
-          { title: "All-in-One Dashboard", desc: "See daily orders, customer inquiries, and staff tasks on one organized screen." },
-          { title: "Centralized Customer Files", desc: "Never lose a client quote, history note, or contact number again." },
-          { title: "Team Task Management", desc: "Assign work to your team and see what's done without constant follow-up calls." },
-          { title: "1-Click PDF Invoicing", desc: "Create and email clean invoices and receipts without manual formatting." }
+          { title: "All-in-One Dashboard" },
+          { title: "Centralized Customer Files" },
+          { title: "Team Task Management" },
+          { title: "1-Click PDF Invoicing" }
         ]
       }
     ]
