@@ -86,7 +86,7 @@ export default function Navbar({ onOpenContact }) {
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-1.5 bg-slate-50/90 p-1 rounded-full border border-slate-200/80">
+          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
             {siteData.navLinks.map((link) => {
               const id = link.href.replace('#', '');
               const isActive = activeSection === id;
@@ -96,8 +96,8 @@ export default function Navbar({ onOpenContact }) {
                   href={link.href}
                   className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all ${
                     isActive
-                      ? 'bg-petrol-900 text-white shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                      ? 'bg-[#064e3b] text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
                   {link.label}
@@ -113,7 +113,7 @@ export default function Navbar({ onOpenContact }) {
               size="sm"
               onClick={onOpenContact}
               icon={ArrowUpRight}
-              className="group px-4 py-2 font-ui text-xs font-bold tracking-wide"
+              className="group px-5 py-2.5 rounded-full bg-[#064e3b] hover:bg-[#043d2e] border-[#064e3b] font-ui text-xs font-bold tracking-wide"
             >
               Get in Touch
             </CustomButton>
