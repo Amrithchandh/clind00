@@ -71,7 +71,7 @@ export default function ContactSection() {
   return (
     <section 
       id="contact" 
-      className="py-12 sm:py-16 lg:py-20 bg-[#0d2226] text-white relative overflow-hidden border-b border-petrol-800 font-sans"
+      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-[#0d2226] text-white relative overflow-hidden border-b border-petrol-800 font-sans"
     >
       <SectionBackdrop variant="dark" />
 

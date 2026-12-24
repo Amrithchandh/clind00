@@ -6,7 +6,7 @@ export default function PrioritySectors({ onOpenContact }) {
   return (
     <section
       id="solutions"
-      className="py-12 sm:py-16 lg:py-24 relative font-sans"
+      className="scroll-mt-20 py-12 sm:py-16 lg:py-24 relative font-sans"
     >
       <div className="relative site-container">
 

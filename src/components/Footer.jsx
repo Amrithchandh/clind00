@@ -34,7 +34,7 @@ export default function Footer({ onOpenContact }) {
           
           <div className="md:col-span-6 space-y-4 text-left">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-xs">
+              <div className="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm">
                 <LogoMark className="w-8 h-8" />
               </div>
               <div>
@@ -144,9 +144,9 @@ export default function Footer({ onOpenContact }) {
               <li>
                 <a 
                   href={`mailto:${siteData.brand.email}`} 
-                  className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-white transition-colors break-all"
                 >
-                  <Mail className="w-3.5 h-3.5 text-brand-400" />
+                  <Mail className="w-3.5 h-3.5 text-brand-400 flex-shrink-0" />
                   <span>{siteData.brand.email}</span>
                 </a>
               </li>
@@ -155,7 +155,7 @@ export default function Footer({ onOpenContact }) {
                   href={`tel:${siteData.brand.phoneRaw}`} 
                   className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
                 >
-                  <Phone className="w-3.5 h-3.5 text-brand-400" />
+                  <Phone className="w-3.5 h-3.5 text-brand-400 flex-shrink-0" />
                   <span>{siteData.brand.phone}</span>
                 </a>
               </li>

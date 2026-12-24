@@ -62,7 +62,7 @@ export default function Navbar({ onOpenContact }) {
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         scrolled 
-          ? 'py-2.5 bg-white/95 backdrop-blur-md shadow-xs border-b border-slate-200/80' 
+          ? 'py-2.5 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80' 
           : 'py-3.5 bg-white/80 backdrop-blur-sm border-b border-slate-200/40'
       }`}
     >
@@ -151,8 +151,9 @@ export default function Navbar({ onOpenContact }) {
           </div>
           <div className="pt-3 border-t border-slate-100">
             <CustomButton
-              variant="primary"
+              variant="emerald"
               size="md"
+              pill
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenContact();

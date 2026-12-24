@@ -39,25 +39,25 @@ export default function CustomDialog({
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto font-sans"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto font-sans"
       role="dialog"
       aria-modal="true"
       aria-labelledby="dialog-title"
     >
       {/* Backdrop with smooth blur */}
       <div 
-        className="fixed inset-0 bg-petrol-950/75 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-petrol-950/75 backdrop-blur-sm transition-opacity"
         onClick={onClose}
       />
 
       {/* Dialog Window */}
       <div 
         ref={dialogRef}
-        className={`relative z-10 w-full ${maxWidth} bg-white rounded-3xl shadow-2xl border border-slate-200 transform-gpu animate-in fade-in zoom-in-95 duration-200 ${className}`}
+        className={`relative z-10 my-auto w-full ${maxWidth} bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 transform-gpu ${className}`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Dialog Header */}
-        <div className="px-6 sm:px-8 pt-5 pb-4 border-b border-slate-100 flex items-start justify-between bg-slate-50/60 rounded-t-3xl">
+        <div className="px-5 sm:px-8 pt-5 pb-4 border-b border-slate-100 flex items-start justify-between gap-3 bg-slate-50/60 rounded-t-2xl sm:rounded-t-3xl">
           <div>
             {title && (
               <h3 id="dialog-title" className="font-heading text-xl font-bold tracking-tight text-slate-900">
@@ -82,7 +82,7 @@ export default function CustomDialog({
         </div>
 
         {/* Dialog Content */}
-        <div className="p-6 sm:p-8 font-sans">
+        <div className="p-5 sm:p-8 font-sans">
           {children}
         </div>
       </div>
