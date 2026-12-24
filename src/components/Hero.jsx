@@ -7,10 +7,10 @@ export default function Hero({ onOpenContact }) {
   return (
     <section
       id="hero"
-      className="relative scroll-mt-16 md:min-h-[100svh] pt-28 pb-16 sm:pt-32 sm:pb-20"
+      className="relative scroll-mt-16 pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20"
     >
       <div className="relative site-container w-full">
-        <div className="space-y-5 sm:space-y-6 text-left">
+        <div className="space-y-4 sm:space-y-5 text-left">
 
           {/* Main Headline */}
           <div className="space-y-1.5">

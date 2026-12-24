@@ -24,7 +24,7 @@ export default function Footer({ onOpenContact }) {
 
   return (
     <footer className="text-white relative font-sans">
-      <div className="relative site-container pt-10 sm:pt-12 pb-8 border-t border-petrol-800/70">
+      <div className="relative site-container pt-10 pb-8 border-t border-petrol-800/70">
         
         {/* Upper Footer: Brand & Mission */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-petrol-800/80 items-start">
@@ -70,7 +70,7 @@ export default function Footer({ onOpenContact }) {
         </div>
 
         {/* Middle Footer: Categorized Links */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 py-10 sm:py-12 border-b border-petrol-800/80 text-left">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 py-8 sm:py-10 border-b border-petrol-800/80 text-left">
           
           <div>
             <div className="font-ui text-xs font-bold tracking-wider text-brand-400 uppercase mb-4">

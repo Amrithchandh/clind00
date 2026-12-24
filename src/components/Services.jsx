@@ -8,14 +8,14 @@ export default function Services({ onOpenContact }) {
   return (
     <section
       id="services"
-      className="scroll-mt-16 md:min-h-[calc(100svh-4rem)] pt-12 pb-16 sm:pt-14 sm:pb-20 relative font-sans"
+      className="scroll-mt-16 py-12 sm:py-16 lg:py-20 relative font-sans"
     >
       <div className="relative site-container">
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
           {/* Left Column: Information */}
-          <div className="lg:col-span-5 text-left space-y-5 sm:space-y-6">
+          <div className="lg:col-span-5 text-left space-y-4 sm:space-y-5">
             <h2 className="font-display text-xl sm:text-3xl lg:text-[30px] xl:text-[34px] font-black tracking-tight text-black leading-[1.18]">
               SIMPLE DIGITAL TOOLS <br />
               <span className="font-display font-black text-brand-600">TO REPLACE PAPERWORK.</span>

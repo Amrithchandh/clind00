@@ -6,12 +6,12 @@ export default function PrioritySectors({ onOpenContact }) {
   return (
     <section
       id="solutions"
-      className="scroll-mt-16 md:min-h-[calc(100svh-4rem)] pt-12 pb-16 sm:pt-14 sm:pb-20 relative font-sans"
+      className="scroll-mt-16 py-12 sm:py-16 lg:py-20 relative font-sans"
     >
       <div className="relative site-container">
 
         {/* Section Header */}
-        <div className="mb-8 sm:mb-12 text-left max-w-3xl space-y-4">
+        <div className="mb-6 sm:mb-8 text-left max-w-3xl space-y-3 sm:space-y-4">
           <h2 className="font-display text-xl sm:text-3xl lg:text-4xl font-black tracking-tight text-black leading-[1.16]">
             PRACTICAL SOLUTIONS FOR <br className="hidden sm:inline" />
             <span className="font-display font-black text-brand-600">GROWING BUSINESSES.</span>
