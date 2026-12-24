@@ -27,10 +27,10 @@ export default function Services({ onOpenContact }) {
           </div>
 
           {/* Right Column: Static Service List */}
-          <div className="lg:col-span-7 bg-white/90 backdrop-blur-sm rounded-2xl border border-slate-200/90 divide-y divide-slate-200/90 px-6 sm:px-8 shadow-2xs">
+          <div className="lg:col-span-7 bg-white/95 rounded-2xl border border-slate-200/90 divide-y divide-slate-200/90 px-5 sm:px-8 shadow-sm">
             {siteData.services.list.map((service, index) => (
               <div key={service.id} className="py-7 text-left space-y-4">
-                <div className="flex items-start justify-between gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
                   <div className="space-y-1">
                     <div className="font-ui text-xs font-bold tracking-widest text-brand-600">
                       0{index + 1}

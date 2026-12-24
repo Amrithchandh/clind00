@@ -53,7 +53,7 @@ export default function SectionBackdrop({ variant = 'continuous' }) {
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 2400"
-        preserveAspectRatio="none"
+        preserveAspectRatio="xMidYMid slice"
         className="absolute inset-0 w-full h-full pointer-events-none"
       >
         {/* Top-left Hero arc */}

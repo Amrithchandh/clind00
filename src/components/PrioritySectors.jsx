@@ -24,7 +24,7 @@ export default function PrioritySectors({ onOpenContact }) {
           {siteData.prioritySectors.sectors.map((sector) => (
             <div
               key={sector.id}
-              className="bg-white/90 backdrop-blur-sm rounded-2xl border border-slate-200/90 p-6 sm:p-7 flex flex-col justify-between text-left h-full shadow-2xs"
+              className="bg-white/95 rounded-2xl border border-slate-200/90 p-6 sm:p-7 flex flex-col justify-between text-left h-full shadow-sm"
             >
               <div>
                 <h3 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-slate-900 mb-2">

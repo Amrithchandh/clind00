@@ -249,10 +249,11 @@ export default function ContactSection() {
                   type="submit"
                   disabled={loading}
                   loading={loading}
-                  variant="primary"
+                  variant="emerald"
                   size="md"
+                  pill
                   icon={ArrowUpRight}
-                  className="w-full py-3.5 rounded-full bg-[#064e3b] hover:bg-[#043d2e] border-[#064e3b] font-ui font-bold text-xs tracking-wide"
+                  className="w-full py-3.5 font-bold tracking-wide"
                 >
                   {siteData.ctaSection.buttonText}
                 </CustomButton>

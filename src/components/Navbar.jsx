@@ -86,7 +86,7 @@ export default function Navbar({ onOpenContact }) {
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
+          <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2">
             {siteData.navLinks.map((link) => {
               const id = link.href.replace('#', '');
               const isActive = activeSection === id;
@@ -94,9 +94,9 @@ export default function Navbar({ onOpenContact }) {
                 <a
                   key={link.label}
                   href={link.href}
-                  className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all ${
+                  className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide whitespace-nowrap transition-all ${
                     isActive
-                      ? 'bg-[#064e3b] text-white shadow-xs'
+                      ? 'bg-[#064e3b] text-white shadow-sm'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
@@ -107,20 +107,21 @@ export default function Navbar({ onOpenContact }) {
           </nav>
 
           {/* Right Action / Contact CTA */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
             <CustomButton
-              variant="primary"
+              variant="emerald"
               size="sm"
+              pill
               onClick={onOpenContact}
               icon={ArrowUpRight}
-              className="group px-5 py-2.5 rounded-full bg-[#064e3b] hover:bg-[#043d2e] border-[#064e3b] font-ui text-xs font-bold tracking-wide"
+              className="group px-5 py-2.5 font-bold tracking-wide"
             >
               Get in Touch
             </CustomButton>
           </div>
 
-          {/* Mobile Hamburger Button */}
-          <div className="flex md:hidden">
+          {/* Mobile & Tablet Hamburger Button */}
+          <div className="flex lg:hidden">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
@@ -134,7 +135,7 @@ export default function Navbar({ onOpenContact }) {
 
       {/* Mobile Slide-down Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg animate-in slide-in-from-top duration-200">
+        <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
           <div className="grid gap-1">
             {siteData.navLinks.map((link) => (
               <a
