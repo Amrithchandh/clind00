@@ -3,18 +3,20 @@ import { ArrowUpRight } from 'lucide-react';
 import CustomDialog from './ui/CustomDialog';
 import CustomButton from './ui/CustomButton';
 import CustomAlert from './ui/CustomAlert';
+import { isValidContactValue, sanitizeTextInput } from '../utils/validation';
 
-export default function ContactModal({ isOpen, onClose }) {
+export default function ContactModal({ isOpen, onClose, preselectedService = '' }) {
   const [formData, setFormData] = useState({
     name: '',
     company: '',
     contact: '',
-    notes: ''
+    notes: preselectedService ? `Interested in: ${preselectedService}` : ''
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const abortControllerRef = useRef(null);
   const isMountedRef = useRef(true);
+  const contactInputRef = useRef(null);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -28,16 +30,27 @@ export default function ContactModal({ isOpen, onClose }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (loading) return;
 
-    const trimmedName = formData.name.trim();
-    const trimmedContact = formData.contact.trim();
-    const trimmedNotes = formData.notes.trim();
-    if (!trimmedName || !trimmedContact || !trimmedNotes) return;
+    const trimmedName = sanitizeTextInput(formData.name);
+    const trimmedContact = sanitizeTextInput(formData.contact);
+    const trimmedNotes = sanitizeTextInput(formData.notes);
+    if (!trimmedName || !trimmedNotes) return;
+
+    if (!isValidContactValue(trimmedContact)) {
+      if (contactInputRef.current) {
+        contactInputRef.current.setCustomValidity(
+          'Enter a valid email address or 7–15 digit phone number.'
+        );
+        contactInputRef.current.reportValidity();
+      }
+      return;
+    }
 
     setFormData((prev) => ({
       ...prev,
       name: trimmedName,
-      company: prev.company.trim(),
+      company: sanitizeTextInput(prev.company),
       contact: trimmedContact,
       notes: trimmedNotes,
     }));
@@ -61,10 +74,14 @@ export default function ContactModal({ isOpen, onClose }) {
         }
       }, 500);
 
-      signal.addEventListener('abort', () => {
-        clearTimeout(timer);
-        reject(new DOMException('Aborted', 'AbortError'));
-      });
+      signal.addEventListener(
+        'abort',
+        () => {
+          clearTimeout(timer);
+          reject(new DOMException('Aborted', 'AbortError'));
+        },
+        { once: true }
+      );
     })
       .then(() => {
         if (!isMountedRef.current || signal.aborted) return;
@@ -81,7 +98,9 @@ export default function ContactModal({ isOpen, onClose }) {
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
     }
+    setLoading(false);
     setSubmitted(false);
+    setFormData({ name: '', company: '', contact: '', notes: '' });
     onClose();
   };
 
@@ -150,12 +169,16 @@ export default function ContactModal({ isOpen, onClose }) {
               Email Address or Phone Number *
             </label>
             <input
+              ref={contactInputRef}
               type="text"
               required
               maxLength={150}
               placeholder="e.g., rajesh@company.com or +91 98765 43210"
               value={formData.contact}
-              onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
+              onChange={(e) => {
+                e.currentTarget.setCustomValidity('');
+                setFormData({ ...formData, contact: e.target.value });
+              }}
               className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-lg border border-slate-300 font-sans focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
             />
           </div>

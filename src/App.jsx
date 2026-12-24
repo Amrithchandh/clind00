@@ -60,10 +60,11 @@ export default function App() {
       </main>
 
       {/* Interactive Consultation Modal */}
-      <ContactModal 
-        isOpen={modalOpen} 
-        onClose={handleCloseContact} 
-        preselectedService={modalService} 
+      <ContactModal
+        key={modalOpen ? modalService || 'open' : 'closed'}
+        isOpen={modalOpen}
+        onClose={handleCloseContact}
+        preselectedService={modalService}
       />
     </div>
   );

@@ -4,6 +4,7 @@ import { siteData } from '../data/siteData';
 import ScrollReveal from './common/ScrollReveal';
 import CustomButton from './ui/CustomButton';
 import CustomAlert from './ui/CustomAlert';
+import { isValidContactValue, sanitizeTextInput } from '../utils/validation';
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -16,6 +17,7 @@ export default function ContactSection() {
   const [loading, setLoading] = useState(false);
   const abortControllerRef = useRef(null);
   const isMountedRef = useRef(true);
+  const emailInputRef = useRef(null);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -29,17 +31,28 @@ export default function ContactSection() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (loading) return;
 
-    const trimmedName = formData.name.trim();
-    const trimmedEmail = formData.email.trim();
-    const trimmedMessage = formData.message.trim();
-    if (!trimmedName || !trimmedEmail || !trimmedMessage) return;
+    const trimmedName = sanitizeTextInput(formData.name);
+    const trimmedEmail = sanitizeTextInput(formData.email);
+    const trimmedMessage = sanitizeTextInput(formData.message);
+    if (!trimmedName || !trimmedMessage) return;
+
+    if (!isValidContactValue(trimmedEmail)) {
+      if (emailInputRef.current) {
+        emailInputRef.current.setCustomValidity(
+          'Enter a valid email address or 7–15 digit phone number.'
+        );
+        emailInputRef.current.reportValidity();
+      }
+      return;
+    }
 
     setFormData((prev) => ({
       ...prev,
       name: trimmedName,
       email: trimmedEmail,
-      organization: prev.organization.trim(),
+      organization: sanitizeTextInput(prev.organization),
       message: trimmedMessage,
     }));
 
@@ -62,10 +75,14 @@ export default function ContactSection() {
         }
       }, 500);
 
-      signal.addEventListener('abort', () => {
-        clearTimeout(timer);
-        reject(new DOMException('Aborted', 'AbortError'));
-      });
+      signal.addEventListener(
+        'abort',
+        () => {
+          clearTimeout(timer);
+          reject(new DOMException('Aborted', 'AbortError'));
+        },
+        { once: true }
+      );
     })
       .then(() => {
         if (!isMountedRef.current || signal.aborted) return;
@@ -83,22 +100,22 @@ export default function ContactSection() {
   return (
     <section 
       id="contact" 
-      className="scroll-mt-16 min-h-[calc(100vh-4rem)] min-h-[calc(100svh-4rem)] flex flex-col justify-center py-12 sm:py-16 text-white relative font-sans"
+      className="scroll-mt-16 min-h-[calc(100vh-4rem)] min-h-[calc(100svh-4rem)] pt-10 pb-12 sm:pt-12 sm:pb-16 text-white relative font-sans"
     >
       <div className="relative site-container">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           
           {/* Left Column: Heading and Direct Reach */}
           <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left flex flex-col justify-between gap-6">
-            <div className="space-y-4">
-              <h2 className="font-display text-[clamp(1.5rem,2.8vw,2.45rem)] font-black tracking-tight text-white leading-[1.16]">
+            <div className="space-y-3">
+              <h2 className="font-display text-[clamp(1.4rem,2.6vw,2.25rem)] font-black tracking-tight text-white leading-[1.16]">
                 READY TO REPLACE <br />
                 PAPERWORK &amp; <br />
                 <span className="font-display font-black text-brand-400">SPREADSHEETS?</span>
               </h2>
-              <div className="w-14 h-[3px] bg-brand-400 rounded-full" />
-              <p className="font-sans text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed pt-1">
+              <div className="w-12 h-[3px] bg-brand-400 rounded-full" />
+              <p className="font-sans text-sm sm:text-base text-slate-300 leading-relaxed pt-1">
                 {siteData.ctaSection.description}
               </p>
             </div>
@@ -233,12 +250,16 @@ export default function ContactSection() {
                     Email Address or Phone Number *
                   </label>
                   <input
+                    ref={emailInputRef}
                     type="text"
                     required
                     maxLength={150}
                     placeholder="e.g., rajesh@company.com or +91 98765 43210"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(e) => {
+                      e.currentTarget.setCustomValidity('');
+                      setFormData({ ...formData, email: e.target.value });
+                    }}
                     className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-sans text-base sm:text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
                   />
                 </div>

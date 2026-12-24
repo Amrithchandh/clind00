@@ -1,34 +1,58 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import React, { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import './index.css';
+import App from './App.jsx';
 
-// Block common browser DevTools / View-Source shortcuts and non-input context menu
 if (typeof window !== 'undefined') {
+  // Clickjacking defense-in-depth alongside CSP frame-ancestors 'none'
+  if (window.top !== window.self) {
+    try {
+      window.top.location.replace(window.self.location.href);
+    } catch {
+      document.documentElement.style.display = 'none';
+    }
+  }
+
+  // Block context menu on non-editable surfaces
   window.addEventListener('contextmenu', (e) => {
-    const tag = e.target?.tagName;
-    if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+    const target = e.target instanceof Element ? e.target : null;
+    const tag = target?.tagName;
+    const isEditable =
+      tag === 'INPUT' || tag === 'TEXTAREA' || target?.isContentEditable;
+    if (!isEditable) {
       e.preventDefault();
     }
   });
 
+  // Prevent image asset dragging
+  window.addEventListener('dragstart', (e) => {
+    if (e.target instanceof HTMLImageElement) {
+      e.preventDefault();
+    }
+  });
+
+  // Block common DevTools / View-Source / Save shortcuts
   window.addEventListener('keydown', (e) => {
-    const key = e.key?.toLowerCase();
+    if (!e.key) return;
+    const key = e.key.toLowerCase();
     const ctrlOrCmd = e.ctrlKey || e.metaKey;
 
     if (
       e.key === 'F12' ||
-      (ctrlOrCmd && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) ||
+      (ctrlOrCmd && e.shiftKey && (key === 'i' || key === 'j' || key === 'c' || key === 'k')) ||
       (ctrlOrCmd && e.altKey && (key === 'i' || key === 'j' || key === 'c')) ||
-      (ctrlOrCmd && key === 'u')
+      (ctrlOrCmd && (key === 'u' || key === 's'))
     ) {
       e.preventDefault();
     }
   });
 }
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const rootElement = document.getElementById('root');
+if (rootElement) {
+  createRoot(rootElement).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+}

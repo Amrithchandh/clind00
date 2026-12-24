@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown, Check } from 'lucide-react';
 
+const EMPTY_OPTIONS = [];
+
 /**
  * CustomSelect component
  * Accessible, custom-styled dropdown replacing native select elements.
@@ -8,7 +10,7 @@ import { ChevronDown, Check } from 'lucide-react';
 export default function CustomSelect({
   value,
   onChange,
-  options = [],
+  options = EMPTY_OPTIONS,
   placeholder = "Select an option",
   disabled = false,
   className = "",
@@ -54,21 +56,23 @@ export default function CustomSelect({
       setIsOpen(false);
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
+      if (formattedOptions.length === 0) return;
       if (!isOpen) {
         setIsOpen(true);
       } else {
         const currentIndex = formattedOptions.findIndex((opt) => opt.value === value);
         const nextIndex = (currentIndex + 1) % formattedOptions.length;
-        onChange(formattedOptions[nextIndex].value);
+        onChange?.(formattedOptions[nextIndex].value);
       }
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
+      if (formattedOptions.length === 0) return;
       if (!isOpen) {
         setIsOpen(true);
       } else {
         const currentIndex = formattedOptions.findIndex((opt) => opt.value === value);
         const prevIndex = (currentIndex - 1 + formattedOptions.length) % formattedOptions.length;
-        onChange(formattedOptions[prevIndex].value);
+        onChange?.(formattedOptions[prevIndex].value);
       }
     }
   };

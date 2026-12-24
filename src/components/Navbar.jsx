@@ -19,30 +19,63 @@ export default function Navbar({ onOpenContact }) {
   const rafId = useRef(null);
 
   useEffect(() => {
+    const sections = ['hero', 'about', 'services', 'solutions', 'contact'];
+    const ratios = new Map();
+
     const handleScroll = () => {
       if (rafId.current) return;
       rafId.current = window.requestAnimationFrame(() => {
         const isPastThreshold = window.scrollY > 20;
         setScrolled((prev) => (prev !== isPastThreshold ? isPastThreshold : prev));
+
+        if (window.scrollY < 40) {
+          setActiveSection('hero');
+        } else if (
+          window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 40
+        ) {
+          setActiveSection('contact');
+        }
         rafId.current = null;
       });
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
 
-    const sections = ['hero', 'about', 'services', 'solutions', 'contact'];
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileMenuOpen(false);
+      }
+    };
+
     const sectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
+          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+
+        let bestId = null;
+        let bestRatio = 0;
+        sections.forEach((id) => {
+          const r = ratios.get(id) || 0;
+          if (r > bestRatio) {
+            bestRatio = r;
+            bestId = id;
           }
         });
+
+        if (bestId && bestRatio > 0) {
+          setActiveSection(bestId);
+        }
       },
       {
         root: null,
-        rootMargin: '-30% 0px -50% 0px',
-        threshold: 0,
+        rootMargin: '-72px 0px -35% 0px',
+        threshold: [0, 0.15, 0.35, 0.6],
       }
     );
 
@@ -51,8 +84,14 @@ export default function Navbar({ onOpenContact }) {
       if (el) sectionObserver.observe(el);
     });
 
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
       if (rafId.current) window.cancelAnimationFrame(rafId.current);
       sectionObserver.disconnect();
     };

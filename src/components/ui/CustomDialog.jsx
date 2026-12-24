@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 
 /**
  * CustomDialog component
- * Accessible, custom dialogue modal with backdrop-blur and keyboard control.
+ * Accessible, custom dialogue modal with backdrop-blur, Escape handling, and focus restoration.
  */
 export default function CustomDialog({
   isOpen,
@@ -15,23 +15,31 @@ export default function CustomDialog({
   className = '',
 }) {
   const dialogRef = useRef(null);
+  const previousFocusRef = useRef(null);
 
-  // Close on Escape key press
   useEffect(() => {
+    if (!isOpen) return undefined;
+
+    previousFocusRef.current = document.activeElement;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && isOpen) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
         onClose();
       }
     };
 
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    }
+    window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
+
+      const trigger = previousFocusRef.current;
+      if (trigger && typeof trigger.focus === 'function') {
+        trigger.focus();
+      }
     };
   }, [isOpen, onClose]);
 
