@@ -16,7 +16,7 @@ export default function Hero({ onOpenContact }) {
   return (
     <section 
       id="hero" 
-      className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 bg-[#F8FAFC] overflow-hidden border-b border-slate-200/80"
+      className="relative pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-44 lg:pb-28 bg-[#F8FAFC] overflow-hidden border-b border-slate-200/80"
     >
       {/* Subtle architectural backdrop */}
       <div 
@@ -25,38 +25,33 @@ export default function Hero({ onOpenContact }) {
         }`}
       ></div>
 
-      {/* Gentle ambient gradient */}
+      {/* Centered ambient glow */}
       <div 
-        className={`absolute top-1/4 -left-32 w-80 h-80 bg-emerald-100/40 rounded-full blur-3xl pointer-events-none transition-opacity duration-700 ease-out ${
-          isLoaded ? 'opacity-100' : 'opacity-0'
-        }`}
-      ></div>
-      <div 
-        className={`absolute top-1/3 -right-32 w-80 h-80 bg-slate-200/50 rounded-full blur-3xl pointer-events-none transition-opacity duration-700 ease-out ${
+        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[22rem] bg-emerald-100/35 rounded-full blur-3xl pointer-events-none transition-opacity duration-700 ease-out ${
           isLoaded ? 'opacity-100' : 'opacity-0'
         }`}
       ></div>
 
       <div className="relative site-container w-full">
-        <div className="max-w-4xl space-y-6 text-left">
+        <div className="max-w-4xl mx-auto space-y-6 text-center">
             
           {/* Main Headline */}
           <div 
-            className={`space-y-1.5 transform-gpu transition-all duration-500 ease-out delay-100 ${
+            className={`space-y-2 transform-gpu transition-all duration-500 ease-out delay-100 ${
               isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
             }`}
           >
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[44px] xl:text-[50px] font-black tracking-tight text-black leading-[1.12]">
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-[48px] xl:text-[54px] font-black tracking-tight text-black leading-[1.12]">
               {siteData.hero.headlineLine1}
             </h1>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[44px] xl:text-[50px] font-black tracking-tight text-brand-600 leading-[1.12]">
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-[48px] xl:text-[54px] font-black tracking-tight text-brand-600 leading-[1.12]">
               {siteData.hero.headlineLine2}
             </h1>
           </div>
 
           {/* Supporting Copy */}
           <p 
-            className={`font-sans text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl transform-gpu transition-all duration-500 ease-out delay-200 ${
+            className={`font-sans text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl mx-auto transform-gpu transition-all duration-500 ease-out delay-200 ${
               isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
             }`}
           >
@@ -65,7 +60,7 @@ export default function Hero({ onOpenContact }) {
 
           {/* CTAs */}
           <div 
-            className={`flex flex-wrap items-center gap-3.5 pt-1 transform-gpu transition-all duration-500 ease-out delay-300 ${
+            className={`flex flex-wrap items-center justify-center gap-4 pt-2 transform-gpu transition-all duration-500 ease-out delay-300 ${
               isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
             }`}
           >

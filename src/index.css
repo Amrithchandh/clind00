@@ -43,24 +43,24 @@
     font-family: 'Archivo Black', 'Cabinet Grotesk', system-ui, -apple-system, sans-serif;
     font-weight: 900;
   }
+  h1, h2 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
 }
 
 @layer components {
   .site-container {
     width: 100%;
-    max-width: 1920px;
+    max-width: 1280px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
   }
   @media (min-width: 640px) {
-    .site-container {
-      padding-left: 1.5rem;
-      padding-right: 1.5rem;
-    }
-  }
-  @media (min-width: 768px) {
     .site-container {
       padding-left: 2rem;
       padding-right: 2rem;
@@ -70,18 +70,6 @@
     .site-container {
       padding-left: 2.5rem;
       padding-right: 2.5rem;
-    }
-  }
-  @media (min-width: 1280px) {
-    .site-container {
-      padding-left: 3rem;
-      padding-right: 3rem;
-    }
-  }
-  @media (min-width: 1536px) {
-    .site-container {
-      padding-left: 3.5rem;
-      padding-right: 3.5rem;
     }
   }
 }
