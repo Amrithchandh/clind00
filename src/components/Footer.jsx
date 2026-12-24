@@ -17,9 +17,16 @@ const InstagramIcon = ({ className = "w-3.5 h-3.5" }) => (
   </svg>
 );
 
-export default function Footer({ onOpenContact }) {
+export default function Footer({ onNavigate, onOpenContact }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavClick = (e, href) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(href.replace('#', ''));
+    }
   };
 
   return (
@@ -79,7 +86,7 @@ export default function Footer({ onOpenContact }) {
             <ul className="space-y-2.5 text-xs text-slate-400 font-medium font-sans">
               {siteData.navLinks.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} className="hover:text-white transition-colors">
+                  <a href={link.href} onClick={(e) => handleNavClick(e, link.href)} className="hover:text-white transition-colors">
                     {link.label}
                   </a>
                 </li>
@@ -93,17 +100,17 @@ export default function Footer({ onOpenContact }) {
             </div>
             <ul className="space-y-2.5 text-xs text-slate-400 font-medium font-sans">
               <li>
-                <a href="#solutions" className="hover:text-white transition-colors">
+                <a href="#solutions" onClick={(e) => handleNavClick(e, '#solutions')} className="hover:text-white transition-colors">
                   Schools &amp; Colleges
                 </a>
               </li>
               <li>
-                <a href="#solutions" className="hover:text-white transition-colors">
+                <a href="#solutions" onClick={(e) => handleNavClick(e, '#solutions')} className="hover:text-white transition-colors">
                   Workshops &amp; Service Centers
                 </a>
               </li>
               <li>
-                <a href="#solutions" className="hover:text-white transition-colors">
+                <a href="#solutions" onClick={(e) => handleNavClick(e, '#solutions')} className="hover:text-white transition-colors">
                   Growing Businesses
                 </a>
               </li>
@@ -116,17 +123,17 @@ export default function Footer({ onOpenContact }) {
             </div>
             <ul className="space-y-2.5 text-xs text-slate-400 font-medium font-sans">
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
+                <a href="#services" onClick={(e) => handleNavClick(e, '#services')} className="hover:text-white transition-colors">
                   Custom Web Applications
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
+                <a href="#services" onClick={(e) => handleNavClick(e, '#services')} className="hover:text-white transition-colors">
                   Staff &amp; Client Portals
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
+                <a href="#services" onClick={(e) => handleNavClick(e, '#services')} className="hover:text-white transition-colors">
                   Workflow Automation
                 </a>
               </li>
