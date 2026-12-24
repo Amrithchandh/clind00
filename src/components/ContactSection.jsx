@@ -92,31 +92,31 @@ export default function ContactSection() {
             </div>
 
             {/* Direct Channels */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-petrol-950/70 border border-petrol-800 space-y-4">
-              <div className="font-ui text-xs font-bold uppercase tracking-wider text-brand-400">
+            <div className="p-6 sm:p-8 rounded-2xl bg-petrol-950/75 border border-petrol-800 space-y-5">
+              <div className="font-ui text-sm sm:text-base font-bold uppercase tracking-wider text-brand-400">
                 Direct Contact
               </div>
 
-              <div className="space-y-3 font-sans text-xs text-slate-300 font-medium">
-                <div className="flex items-center gap-3 min-w-0">
-                  <Mail className="w-4 h-4 text-brand-400 flex-shrink-0" />
+              <div className="space-y-4 font-sans text-sm sm:text-base text-slate-200 font-medium">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <Mail className="w-5 h-5 text-brand-400 flex-shrink-0" />
                   <a href={`mailto:${siteData.brand.email}`} className="hover:text-white transition-colors break-all">
                     {siteData.brand.email}
                   </a>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Phone className="w-4 h-4 text-brand-400 flex-shrink-0" />
+                <div className="flex items-center gap-3.5">
+                  <Phone className="w-5 h-5 text-brand-400 flex-shrink-0" />
                   <a href={`tel:${siteData.brand.phoneRaw}`} className="hover:text-white transition-colors">
                     {siteData.brand.phone}
                   </a>
                 </div>
-                <div className="flex items-center gap-3">
-                  <MapPin className="w-4 h-4 text-brand-400 flex-shrink-0" />
+                <div className="flex items-center gap-3.5">
+                  <MapPin className="w-5 h-5 text-brand-400 flex-shrink-0" />
                   <span>{siteData.brand.location}</span>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-petrol-800 font-sans text-xs text-slate-400">
+              <div className="pt-4 border-t border-petrol-800 font-sans text-xs sm:text-sm text-slate-400 leading-relaxed">
                 Response commitment: Direct reply from our team within 24 business hours.
               </div>
             </div>
