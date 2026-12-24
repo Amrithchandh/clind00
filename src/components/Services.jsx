@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { siteData } from '../data/siteData';
+import CustomButton from './ui/CustomButton';
 
 export default function Services({ onOpenContact }) {
   const [expandedService, setExpandedService] = useState(0);
@@ -12,21 +13,36 @@ export default function Services({ onOpenContact }) {
     >
       <div className="relative site-container">
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
           {/* Left Column: Information */}
-          <div className="lg:col-span-5 text-left space-y-3 sm:space-y-4">
-            <h2 className="font-display text-[clamp(1.25rem,2.4vw,2.125rem)] font-black tracking-tight text-black leading-[1.18]">
+          <div className="lg:col-span-5 text-left space-y-4 sm:space-y-5">
+            <h2 className="font-display text-[clamp(1.25rem,2.4vw,2.25rem)] font-black tracking-tight text-black leading-[1.18]">
               SIMPLE DIGITAL TOOLS <br />
               <span className="font-display font-black text-brand-600">TO REPLACE PAPERWORK.</span>
             </h2>
 
-            <p className="font-sans text-slate-600 text-base leading-relaxed">
+            <div className="w-12 h-[3px] bg-brand-600 rounded-full" />
+
+            <p className="font-sans text-slate-600 text-base sm:text-lg leading-relaxed max-w-lg">
               {siteData.services.description}
             </p>
+
+            <div className="pt-2">
+              <CustomButton
+                variant="emerald"
+                size="md"
+                pill
+                onClick={() => onOpenContact()}
+                icon={ArrowUpRight}
+                className="group font-bold"
+              >
+                Schedule a Consultation
+              </CustomButton>
+            </div>
           </div>
 
-          {/* Right Column: Expandable Service List */}
+          {/* Right Column: Accessible Expandable Service List */}
           <div className="lg:col-span-7 divide-y divide-slate-200">
             {siteData.services.list.map((service, index) => {
               const isExpanded = expandedService === index;
@@ -34,44 +50,50 @@ export default function Services({ onOpenContact }) {
               return (
                 <div
                   key={service.id}
-                  className="py-5 transition-colors group cursor-pointer"
-                  onClick={() => setExpandedService(isExpanded ? -1 : index)}
+                  className={`py-5 pl-4 border-l-2 transition-colors ${
+                    isExpanded ? 'border-l-brand-600' : 'border-l-transparent'
+                  }`}
                 >
-                  <div className="flex items-center justify-between gap-4 text-left">
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    onClick={() => setExpandedService(isExpanded ? -1 : index)}
+                    className="w-full flex items-center justify-between gap-4 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-lg"
+                  >
                     <div>
                       <h3 className={`font-heading text-lg sm:text-xl font-bold tracking-tight transition-colors ${
                         isExpanded ? 'text-brand-600' : 'text-slate-900 group-hover:text-petrol-800'
                       }`}>
                         {service.title}
                       </h3>
-                      <p className="font-sans text-xs text-slate-500 mt-0.5">
+                      <p className="font-sans text-xs sm:text-sm text-slate-500 mt-0.5">
                         {service.tagline}
                       </p>
                     </div>
 
                     <div className="flex items-center gap-3 flex-shrink-0">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center border transition-all ${
+                      <span className={`w-8 h-8 rounded-full flex items-center justify-center border transition-all ${
                         isExpanded
-                          ? 'bg-petrol-900 text-white border-petrol-900 rotate-45'
+                          ? 'bg-[#064e3b] text-white border-[#064e3b] rotate-45'
                           : 'border-slate-200 text-slate-400 group-hover:border-slate-400 group-hover:text-slate-900'
                       }`}>
                         <ArrowUpRight className="w-4 h-4 transition-transform" />
-                      </div>
+                      </span>
                     </div>
-                  </div>
+                  </button>
 
                   {/* Expandable Details Container */}
                   {isExpanded && (
                     <div className="mt-4 pt-4 border-t border-slate-200/70 text-left space-y-4">
-                      <p className="font-sans text-sm text-slate-600 leading-relaxed">
+                      <p className="font-sans text-sm sm:text-base text-slate-600 leading-relaxed">
                         {service.desc}
                       </p>
 
                       {/* Benefits Checklist */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 font-sans">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 font-sans">
                         {service.benefits.map((b) => (
-                          <div key={b} className="flex items-center gap-2 text-xs text-slate-700">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+                          <div key={b} className="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                             <span>{b}</span>
                           </div>
                         ))}
@@ -84,11 +106,8 @@ export default function Services({ onOpenContact }) {
 
                         <button
                           type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onOpenContact(service.title);
-                          }}
-                          className="inline-flex items-center gap-1.5 font-sans text-xs font-bold text-petrol-900 hover:text-brand-600"
+                          onClick={() => onOpenContact(service.title)}
+                          className="inline-flex items-center gap-1.5 font-ui text-xs font-bold text-petrol-900 hover:text-brand-600 transition-colors"
                         >
                           <span>Ask about this solution</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />

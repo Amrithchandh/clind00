@@ -27,9 +27,25 @@ export default function Navbar({ activePage = 'hero', onNavigate, onOpenContact 
       });
     };
 
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileMenuOpen(false);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
       if (rafId.current) window.cancelAnimationFrame(rafId.current);
     };
   }, []);
@@ -79,6 +95,7 @@ export default function Navbar({ activePage = 'hero', onNavigate, onOpenContact 
                 <a
                   key={link.label}
                   href={link.href}
+                  aria-current={isActive ? 'page' : undefined}
                   onClick={(e) => handleLinkClick(e, link.href)}
                   className={`px-3 xl:px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide whitespace-nowrap transition-all ${
                     isActive
@@ -131,6 +148,7 @@ export default function Navbar({ activePage = 'hero', onNavigate, onOpenContact 
                 <a
                   key={link.label}
                   href={link.href}
+                  aria-current={isActive ? 'page' : undefined}
                   onClick={(e) => handleLinkClick(e, link.href)}
                   className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-semibold ${
                     isActive

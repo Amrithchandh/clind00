@@ -11,6 +11,14 @@ import SectionBackdrop from './components/common/SectionBackdrop';
 
 const VALID_PAGES = new Set(['hero', 'about', 'services', 'solutions', 'contact']);
 
+const PAGE_TITLES = {
+  hero: 'Clarivens IT Solutions LLP | Custom Business Software & Internal Portals',
+  about: 'About Us — Clarivens IT Solutions LLP',
+  services: 'What We Do — Clarivens IT Solutions LLP',
+  solutions: 'Who We Help — Clarivens IT Solutions LLP',
+  contact: 'Contact Us — Clarivens IT Solutions LLP',
+};
+
 const getPageFromHash = () => {
   const hash = window.location.hash.replace('#', '');
   return VALID_PAGES.has(hash) ? hash : 'hero';
@@ -20,6 +28,10 @@ export default function App() {
   const [activePage, setActivePage] = useState(getPageFromHash);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalService, setModalService] = useState('');
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[activePage] || PAGE_TITLES.hero;
+  }, [activePage]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -53,6 +65,13 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-clip bg-white text-slate-900 font-sans selection:bg-brand-500 selection:text-white">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#064e3b] focus:text-white focus:text-xs focus:font-bold"
+      >
+        Skip to main content
+      </a>
+
       {/* Sticky Header */}
       <Navbar
         activePage={activePage}
@@ -61,7 +80,7 @@ export default function App() {
       />
 
       {/* Single Active Page View */}
-      <main className="flex-1 flex flex-col">
+      <main id="main-content" className="flex-1 flex flex-col">
         {isDarkPage ? (
           <div className="relative flex-1 bg-[#0c1e22] text-white overflow-hidden flex flex-col justify-between">
             <SectionBackdrop variant="dark" />
@@ -78,7 +97,12 @@ export default function App() {
                   onNavigate={navigateToPage}
                 />
               )}
-              {activePage === 'about' && <AboutClarivens />}
+              {activePage === 'about' && (
+                <AboutClarivens
+                  onOpenContact={() => handleOpenContact()}
+                  onNavigate={navigateToPage}
+                />
+              )}
               {activePage === 'services' && (
                 <Services onOpenContact={(srv) => handleOpenContact(srv)} />
               )}
