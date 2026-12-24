@@ -81,10 +81,10 @@ export default function ContactSection() {
           {/* Left Column: Heading and Direct Reach */}
           <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left space-y-8">
             <div className="space-y-3">
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-[1.15]">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-[1.15]">
                 READY TO REPLACE <br />
                 PAPERWORK &amp; <br />
-                <span className="font-display font-bold text-brand-400">SPREADSHEETS?</span>
+                <span className="font-display font-black text-brand-400">SPREADSHEETS?</span>
               </h2>
               <p className="font-sans text-slate-300 text-base sm:text-lg leading-relaxed pt-2">
                 {siteData.ctaSection.description}

@@ -14,9 +14,9 @@ export default function PrioritySectors({ onOpenContact }) {
         {/* Section Header */}
         <ScrollReveal direction="up" delay={0}>
           <div className="mb-10 sm:mb-12 text-left max-w-3xl">
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-black leading-[1.15]">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-black leading-[1.15]">
               PRACTICAL SOLUTIONS FOR <br className="hidden sm:inline" />
-              <span className="font-display font-bold text-brand-600">GROWING BUSINESSES.</span>
+              <span className="font-display font-black text-brand-600">GROWING BUSINESSES.</span>
             </h2>
           </div>
         </ScrollReveal>

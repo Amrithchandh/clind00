@@ -17,9 +17,9 @@ export default function Services({ onOpenContact }) {
           
           {/* Left Column */}
           <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left space-y-5">
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-black leading-[1.15]">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-black leading-[1.15]">
               SIMPLE DIGITAL TOOLS <br />
-              <span className="font-display font-bold text-brand-600">TO REPLACE PAPERWORK.</span>
+              <span className="font-display font-black text-brand-600">TO REPLACE PAPERWORK.</span>
             </h2>
 
             <p className="font-sans text-slate-600 text-base leading-relaxed max-w-md">

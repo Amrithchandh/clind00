@@ -44,8 +44,8 @@ export default {
       fontFamily: {
         sans: ['"Satoshi"', 'sans-serif'],
         ui: ['"Cabinet Grotesk"', '"Satoshi"', 'sans-serif'],
-        heading: ['"Trumania EEN"', '"Archivo Black"', '"Cabinet Grotesk"', 'sans-serif'],
-        display: ['"Trumania EEN"', '"Archivo Black"', '"Cabinet Grotesk"', 'sans-serif'],
+        heading: ['"Archivo Black"', '"Cabinet Grotesk"', 'sans-serif'],
+        display: ['"Archivo Black"', '"Cabinet Grotesk"', 'sans-serif'],
       },
       letterSpacing: {
         tighter: '-0.04em',
