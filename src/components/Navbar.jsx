@@ -12,9 +12,10 @@ export const LogoMark = ({ className = "w-8 h-8" }) => (
   />
 );
 
-export default function Navbar({ activePage = 'hero', onNavigate, onOpenContact }) {
+export default function Navbar({ onOpenContact }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('hero');
   const rafId = useRef(null);
 
   useEffect(() => {
@@ -27,43 +28,42 @@ export default function Navbar({ activePage = 'hero', onNavigate, onOpenContact 
       });
     };
 
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setMobileMenuOpen(false);
-      }
-    };
-
-    const handleResize = () => {
-      if (window.innerWidth >= 1024) {
-        setMobileMenuOpen(false);
-      }
-    };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('resize', handleResize);
+
+    const sections = ['hero', 'about', 'services', 'solutions', 'contact'];
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        root: null,
+        rootMargin: '-30% 0px -50% 0px',
+        threshold: 0,
+      }
+    );
+
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) sectionObserver.observe(el);
+    });
+
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('resize', handleResize);
       if (rafId.current) window.cancelAnimationFrame(rafId.current);
+      sectionObserver.disconnect();
     };
   }, []);
-
-  const handleLinkClick = (e, href) => {
-    if (onNavigate) {
-      e.preventDefault();
-      onNavigate(href.replace('#', ''));
-    }
-    setMobileMenuOpen(false);
-  };
 
   return (
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         scrolled 
           ? 'py-2.5 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80' 
-          : 'py-3.5 bg-white/85 backdrop-blur-sm border-b border-slate-200/40'
+          : 'py-3.5 bg-white/80 backdrop-blur-sm border-b border-slate-200/40'
       }`}
     >
       <div className="site-container">
@@ -71,8 +71,7 @@ export default function Navbar({ activePage = 'hero', onNavigate, onOpenContact 
           
           {/* Brand Logo */}
           <a 
-            href="#hero"
-            onClick={(e) => handleLinkClick(e, '#hero')}
+            href="#hero" 
             className="flex items-center gap-2.5 sm:gap-3.5 group focus:outline-none focus:ring-2 focus:ring-brand-500 rounded-md p-1"
           >
             <LogoMark className="w-8 h-8 sm:w-9 sm:h-9 transition-transform group-hover:scale-105" />
@@ -90,13 +89,11 @@ export default function Navbar({ activePage = 'hero', onNavigate, onOpenContact 
           <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2">
             {siteData.navLinks.map((link) => {
               const id = link.href.replace('#', '');
-              const isActive = activePage === id;
+              const isActive = activeSection === id;
               return (
                 <a
                   key={link.label}
                   href={link.href}
-                  aria-current={isActive ? 'page' : undefined}
-                  onClick={(e) => handleLinkClick(e, link.href)}
                   className={`px-3 xl:px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide whitespace-nowrap transition-all ${
                     isActive
                       ? 'bg-[#064e3b] text-white shadow-sm'
@@ -141,26 +138,17 @@ export default function Navbar({ activePage = 'hero', onNavigate, onOpenContact 
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg max-h-[calc(100vh-4rem)] overflow-y-auto">
           <div className="grid gap-1">
-            {siteData.navLinks.map((link) => {
-              const id = link.href.replace('#', '');
-              const isActive = activePage === id;
-              return (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  aria-current={isActive ? 'page' : undefined}
-                  onClick={(e) => handleLinkClick(e, link.href)}
-                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-semibold ${
-                    isActive
-                      ? 'bg-emerald-50 text-brand-700'
-                      : 'text-slate-700 hover:bg-slate-50 hover:text-brand-600'
-                  }`}
-                >
-                  <span>{link.label}</span>
-                  <ChevronRight className="w-4 h-4 text-slate-400" />
-                </a>
-              );
-            })}
+            {siteData.navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-600"
+              >
+                <span>{link.label}</span>
+                <ChevronRight className="w-4 h-4 text-slate-400" />
+              </a>
+            ))}
           </div>
           <div className="pt-3 border-t border-slate-100">
             <CustomButton

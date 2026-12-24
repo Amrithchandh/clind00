@@ -88,7 +88,7 @@ export default function ContactSection() {
   return (
     <section 
       id="contact" 
-      className="relative flex-1 min-h-screen min-h-[100svh] pt-24 pb-14 sm:pt-28 sm:pb-16 text-white font-sans"
+      className="scroll-mt-16 py-8 sm:py-10 lg:py-12 text-white relative font-sans"
     >
       <div className="relative site-container">
         

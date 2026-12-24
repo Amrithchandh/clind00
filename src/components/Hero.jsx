@@ -3,21 +3,21 @@ import { ArrowUpRight } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import CustomButton from './ui/CustomButton';
 
-export default function Hero({ onOpenContact, onNavigate }) {
+export default function Hero({ onOpenContact }) {
   return (
     <section
       id="hero"
-      className="relative flex-1 min-h-screen min-h-[100svh] flex items-center pt-24 pb-14 sm:pt-28 sm:pb-16"
+      className="relative scroll-mt-16 pt-20 pb-8 sm:pt-24 sm:pb-10 lg:pt-28 lg:pb-12"
     >
       <div className="relative site-container w-full">
-        <div className="space-y-5 sm:space-y-6 text-left">
+        <div className="space-y-4 text-left">
 
           {/* Main Headline */}
           <div className="space-y-1.5">
-            <h1 className="font-display text-[clamp(1.35rem,3.3vw,3.125rem)] font-black tracking-tight text-black leading-[1.16] break-words">
+            <h1 className="font-display text-[clamp(1.25rem,3.4vw,2.5rem)] font-black tracking-tight text-black leading-[1.18] break-words">
               {siteData.hero.headlineLine1}
             </h1>
-            <h1 className="font-display text-[clamp(1.35rem,3.3vw,3.125rem)] font-black tracking-tight text-brand-600 leading-[1.16] break-words">
+            <h1 className="font-display text-[clamp(1.25rem,3.4vw,2.5rem)] font-black tracking-tight text-brand-600 leading-[1.18] break-words">
               {siteData.hero.headlineLine2}
             </h1>
           </div>
@@ -26,7 +26,7 @@ export default function Hero({ onOpenContact, onNavigate }) {
           <div className="w-12 h-[3px] bg-brand-600 rounded-full" />
 
           {/* Supporting Copy */}
-          <p className="font-sans text-sm sm:text-base md:text-lg lg:text-xl text-slate-600 font-normal leading-relaxed max-w-3xl">
+          <p className="font-sans text-sm sm:text-base md:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl">
             {siteData.hero.description}
           </p>
 
@@ -48,9 +48,8 @@ export default function Hero({ onOpenContact, onNavigate }) {
               size="lg"
               pill
               onClick={() => {
-                if (onNavigate) {
-                  onNavigate('services');
-                }
+                const el = document.getElementById('services');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
               icon={ArrowUpRight}
               className="group px-6 border-brand-800/40 hover:border-brand-800 font-semibold"
