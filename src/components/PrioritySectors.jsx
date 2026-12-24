@@ -1,6 +1,53 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { siteData } from '../data/siteData';
+import { usePointerSpotlight, useMicroShift } from '../utils/pointerEffects';
+
+function SectorCard({ sector, onOpenContact }) {
+  const spotlightRef = usePointerSpotlight();
+  const actionRef = useMicroShift({ maxOffset: 3 });
+
+  return (
+    <div
+      ref={spotlightRef}
+      className="spotlight-card overflow-hidden bg-white/95 rounded-2xl border border-slate-200/90 hover:border-brand-600/35 p-5 sm:p-7 flex flex-col justify-between text-left h-full shadow-sm hover:shadow-md transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none"
+    >
+      <div>
+        <h3 className="font-heading text-lg sm:text-xl xl:text-[21px] font-bold tracking-tight text-slate-900 mb-2 lg:min-h-[3.25rem]">
+          {sector.title}
+        </h3>
+        <p className="font-sans text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
+          {sector.subtitle}
+        </p>
+
+        {/* Core Practical Capabilities */}
+        <ul className="space-y-2.5 pt-4 border-t border-slate-200/80 mb-4">
+          {sector.capabilities.map((cap) => (
+            <li key={cap.title} className="flex items-start gap-2.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-600 flex-shrink-0 mt-1.5" />
+              <span className="font-ui text-xs sm:text-sm font-bold text-slate-900">
+                {cap.title}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Bottom Action */}
+      <div className="pt-4 border-t border-slate-200/80">
+        <button
+          ref={actionRef}
+          type="button"
+          onClick={() => onOpenContact(sector.title)}
+          className="micro-shift inline-flex items-center gap-1.5 font-ui text-xs font-bold text-brand-700 hover:text-brand-900 transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-md px-1 py-0.5"
+        >
+          <span>Discuss a solution for this field</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export default function PrioritySectors({ onOpenContact }) {
   return (
@@ -22,43 +69,11 @@ export default function PrioritySectors({ onOpenContact }) {
         {/* Priority Sectors Grid: 3 Industry Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {siteData.prioritySectors.sectors.map((sector) => (
-            <div
+            <SectorCard
               key={sector.id}
-              className="bg-white/95 rounded-2xl border border-slate-200/90 p-5 sm:p-7 flex flex-col justify-between text-left h-full shadow-sm"
-            >
-              <div>
-                <h3 className="font-heading text-lg sm:text-xl xl:text-[21px] font-bold tracking-tight text-slate-900 mb-2 lg:min-h-[3.25rem]">
-                  {sector.title}
-                </h3>
-                <p className="font-sans text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
-                  {sector.subtitle}
-                </p>
-
-                {/* Core Practical Capabilities */}
-                <ul className="space-y-2.5 pt-4 border-t border-slate-200/80 mb-4">
-                  {sector.capabilities.map((cap) => (
-                    <li key={cap.title} className="flex items-start gap-2.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-brand-600 flex-shrink-0 mt-1.5" />
-                      <span className="font-ui text-xs sm:text-sm font-bold text-slate-900">
-                        {cap.title}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Bottom Action */}
-              <div className="pt-4 border-t border-slate-200/80">
-                <button
-                  type="button"
-                  onClick={() => onOpenContact(sector.title)}
-                  className="inline-flex items-center gap-1.5 font-ui text-xs font-bold text-brand-700 hover:text-brand-900 transition-colors"
-                >
-                  <span>Discuss a solution for this field</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
+              sector={sector}
+              onOpenContact={onOpenContact}
+            />
           ))}
         </div>
 

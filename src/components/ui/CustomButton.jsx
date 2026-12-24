@@ -1,9 +1,10 @@
 import React from 'react';
 import { Loader2 } from 'lucide-react';
+import { useMicroShift } from '../../utils/pointerEffects';
 
 /**
  * CustomButton component
- * High-performance, animated interactive button with variants and loading state.
+ * High-performance, animated interactive button with variants, loading state, and subtle micro-shift.
  */
 export default function CustomButton({
   children,
@@ -13,13 +14,20 @@ export default function CustomButton({
   iconPosition = 'right',
   loading = false,
   disabled = false,
+  microShift = true,
   onClick,
   type = 'button',
   pill = false,
   className = '',
   ...props
 }) {
-  const baseStyles = "relative inline-flex items-center justify-center font-ui font-semibold transition-all duration-200 focus:outline-none select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100 whitespace-nowrap";
+  const shiftRef = useMicroShift({
+    maxOffset: 3.5,
+    disabled: !microShift || disabled || loading,
+  });
+
+  const baseStyles =
+    "relative inline-flex items-center justify-center font-ui font-semibold transition-all duration-200 motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100 whitespace-nowrap";
 
   const radius = pill ? "rounded-full" : "rounded-xl";
 
@@ -40,16 +48,17 @@ export default function CustomButton({
 
   return (
     <button
+      ref={shiftRef}
       type={type}
       onClick={onClick}
       disabled={disabled || loading}
-      className={`${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
+      className={`${baseStyles} ${microShift && !disabled && !loading ? 'micro-shift' : ''} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
       {...props}
     >
       {loading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
       {!loading && Icon && iconPosition === 'left' && <Icon className="w-4 h-4" />}
       <span>{children}</span>
-      {!loading && Icon && iconPosition === 'right' && <Icon className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />}
+      {!loading && Icon && iconPosition === 'right' && <Icon className="w-4 h-4 transition-transform motion-reduce:transition-none group-hover:translate-x-0.5" />}
     </button>
   );
 }

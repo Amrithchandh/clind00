@@ -45,15 +45,15 @@ export default function CustomDialog({
       aria-labelledby="dialog-title"
     >
       {/* Backdrop with smooth blur */}
-      <div 
-        className="fixed inset-0 bg-petrol-950/75 backdrop-blur-sm transition-opacity"
+      <div
+        className="fixed inset-0 bg-petrol-950/75 backdrop-blur-sm modal-backdrop-enter transition-opacity motion-reduce:transition-none"
         onClick={onClose}
       />
 
       {/* Dialog Window */}
-      <div 
+      <div
         ref={dialogRef}
-        className={`relative z-10 my-auto w-full ${maxWidth} bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 transform-gpu ${className}`}
+        className={`relative z-10 my-auto w-full ${maxWidth} bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 transform-gpu modal-panel-enter ${className}`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Dialog Header */}
@@ -74,7 +74,7 @@ export default function CustomDialog({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors -mr-1"
+            className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 -mr-1"
             aria-label="Close dialog"
           >
             <X className="w-4 h-4" />
