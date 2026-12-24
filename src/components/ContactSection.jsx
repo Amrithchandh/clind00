@@ -70,16 +70,15 @@ export default function ContactSection() {
   return (
     <section 
       id="contact" 
-      className="scroll-mt-16 py-10 sm:py-14 lg:py-16 text-white relative font-sans"
+      className="scroll-mt-16 py-8 sm:py-10 lg:py-12 text-white relative font-sans"
     >
-
       <div className="relative site-container">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           
           {/* Left Column: Heading and Direct Reach */}
-          <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left space-y-6 sm:space-y-8">
-            <div className="space-y-4">
+          <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left space-y-5 sm:space-y-6">
+            <div className="space-y-3">
               <h2 className="font-display text-[clamp(1.25rem,2.4vw,2.125rem)] font-black tracking-tight text-white leading-[1.18]">
                 READY TO REPLACE <br />
                 PAPERWORK &amp; <br />
@@ -124,7 +123,7 @@ export default function ContactSection() {
 
           {/* Right Column: Working Consultation Form */}
           <ScrollReveal direction="up" delay={150} className="lg:col-span-7">
-            <div className="bg-white text-slate-900 rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-2xl border border-slate-200 text-left">
+            <div className="bg-white text-slate-900 rounded-2xl sm:rounded-3xl p-5 sm:p-7 lg:p-8 shadow-2xl border border-slate-200 text-left">
             {submitted ? (
               <div className="py-6 text-center space-y-5 font-sans">
                 <CustomAlert 

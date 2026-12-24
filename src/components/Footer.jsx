@@ -24,10 +24,10 @@ export default function Footer({ onOpenContact }) {
 
   return (
     <footer className="text-white relative font-sans">
-      <div className="relative site-container pt-10 pb-8 border-t border-petrol-800/70">
+      <div className="relative site-container pt-8 pb-6 border-t border-petrol-800/70">
         
         {/* Upper Footer: Brand & Mission */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-petrol-800/80 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 pb-6 border-b border-petrol-800/80 items-start">
           
           <div className="md:col-span-6 space-y-4 text-left">
             <div className="flex items-center gap-3">
@@ -70,7 +70,7 @@ export default function Footer({ onOpenContact }) {
         </div>
 
         {/* Middle Footer: Categorized Links */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 py-8 sm:py-10 border-b border-petrol-800/80 text-left">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 py-6 sm:py-8 border-b border-petrol-800/80 text-left">
           
           <div>
             <div className="font-ui text-xs font-bold tracking-wider text-brand-400 uppercase mb-4">
@@ -194,7 +194,7 @@ export default function Footer({ onOpenContact }) {
         </div>
 
         {/* Lower Footer: Copyright & Metadata */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-medium font-sans text-center sm:text-left">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-medium font-sans text-center sm:text-left">
           <div>
             © 2026 {siteData.brand.name} {siteData.brand.subtitle}. All rights reserved.
           </div>

@@ -6,12 +6,12 @@ export default function PrioritySectors({ onOpenContact }) {
   return (
     <section
       id="solutions"
-      className="scroll-mt-16 py-10 sm:py-14 lg:py-16 relative font-sans"
+      className="scroll-mt-16 py-8 sm:py-10 lg:py-12 relative font-sans"
     >
       <div className="relative site-container">
 
         {/* Section Header */}
-        <div className="mb-6 sm:mb-8 text-left max-w-3xl space-y-3 sm:space-y-4">
+        <div className="mb-5 sm:mb-6 text-left max-w-3xl space-y-3">
           <h2 className="font-display text-[clamp(1.25rem,2.8vw,2.25rem)] font-black tracking-tight text-black leading-[1.16]">
             PRACTICAL SOLUTIONS FOR <br className="hidden sm:inline" />
             <span className="font-display font-black text-brand-600">GROWING BUSINESSES.</span>
@@ -30,12 +30,12 @@ export default function PrioritySectors({ onOpenContact }) {
                 <h3 className="font-heading text-lg sm:text-xl xl:text-[21px] font-bold tracking-tight text-slate-900 mb-2 lg:min-h-[3.25rem]">
                   {sector.title}
                 </h3>
-                <p className="font-sans text-xs sm:text-sm text-slate-600 mb-5 sm:mb-6 leading-relaxed">
+                <p className="font-sans text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
                   {sector.subtitle}
                 </p>
 
                 {/* Core Practical Capabilities */}
-                <ul className="space-y-3 pt-4 sm:pt-5 border-t border-slate-200/80 mb-6">
+                <ul className="space-y-2.5 pt-4 border-t border-slate-200/80 mb-4">
                   {sector.capabilities.map((cap) => (
                     <li key={cap.title} className="flex items-start gap-2.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-brand-600 flex-shrink-0 mt-1.5" />
