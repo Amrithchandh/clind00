@@ -7,7 +7,7 @@
   font-style: normal;
   font-weight: 400 900;
   font-display: swap;
-  src: local('SERPENTINE'), url('https://fonts.cdnfonts.com/s/42092/Serpentine-yw3n3.woff') format('woff');
+  src: url('/fonts/serpentine.woff') format('woff');
 }
 
 @layer base {

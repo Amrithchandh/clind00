@@ -115,7 +115,6 @@ export const siteData = {
   },
   about: {
     headline: "DEPENDABLE SOFTWARE WITHOUT THE HEADACHE.",
-    copy: "Clarivens IT Solutions LLP is an independent IT consultancy based in Kerala, India. We design dependable, straightforward digital systems and custom web tools that help businesses replace paperwork and save daily working hours. Our mission is to deliver practical, easy-to-use software without unnecessary costs, subscription traps, or technical complexity.",
     principles: [
       {
         title: "No Complicated Tech Jargon",
