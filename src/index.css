@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 @font-face {
-  font-family: 'SERPENTINE';
+  font-family: 'Trumania EEN';
   font-style: normal;
   font-weight: 400 900;
   font-display: swap;
-  src: url('/fonts/serpentine.woff') format('woff');
+  src: url('/fonts/trumania.woff') format('woff');
 }
 
 @layer base {
@@ -16,7 +16,7 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'SERPENTINE', 'Russo One', 'Cabinet Grotesk', system-ui, -apple-system, sans-serif;
+    font-family: 'Trumania EEN', 'Archivo Black', 'Cabinet Grotesk', system-ui, -apple-system, sans-serif;
   }
 }
 
