@@ -6,7 +6,7 @@ export default function PrioritySectors({ onOpenContact }) {
   return (
     <section
       id="solutions"
-      className="scroll-mt-20 min-h-[540px] sm:min-h-[620px] lg:min-h-[700px] flex items-center py-16 sm:py-20 relative font-sans"
+      className="scroll-mt-16 md:min-h-[calc(100svh-4rem)] pt-12 pb-16 sm:pt-14 sm:pb-20 relative font-sans"
     >
       <div className="relative site-container">
 
