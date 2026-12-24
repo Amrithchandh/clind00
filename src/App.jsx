@@ -120,6 +120,7 @@ export default function App() {
 
       {/* Interactive Consultation Modal */}
       <ContactModal
+        key={modalService || 'default'}
         isOpen={modalOpen}
         onClose={handleCloseContact}
         preselectedService={modalService}

@@ -9,22 +9,13 @@ export default function ContactModal({ isOpen, onClose, preselectedService = '' 
     name: '',
     company: '',
     contact: '',
-    notes: ''
+    notes: preselectedService ? `Interested in: ${preselectedService}` : ''
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const abortControllerRef = useRef(null);
   const isMountedRef = useRef(true);
-
-  useEffect(() => {
-    if (isOpen && preselectedService) {
-      setFormData((prev) => ({
-        ...prev,
-        notes: prev.notes || `Interested in: ${preselectedService}`,
-      }));
-    }
-  }, [isOpen, preselectedService]);
 
   useEffect(() => {
     isMountedRef.current = true;
