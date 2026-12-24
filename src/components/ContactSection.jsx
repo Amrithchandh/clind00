@@ -30,6 +30,19 @@ export default function ContactSection() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) return;
+
+    setFormData((prev) => ({
+      ...prev,
+      name: trimmedName,
+      email: trimmedEmail,
+      organization: prev.organization.trim(),
+      message: trimmedMessage,
+    }));
+
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
     }
@@ -191,6 +204,7 @@ export default function ContactSection() {
                     <input
                       type="text"
                       required
+                      maxLength={100}
                       placeholder="e.g., Rajesh Kumar"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -204,6 +218,7 @@ export default function ContactSection() {
                     </label>
                     <input
                       type="text"
+                      maxLength={120}
                       placeholder="e.g., Apex Academy or City Motors"
                       value={formData.organization}
                       onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
@@ -220,6 +235,7 @@ export default function ContactSection() {
                   <input
                     type="text"
                     required
+                    maxLength={150}
                     placeholder="e.g., rajesh@company.com or +91 98765 43210"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -235,6 +251,7 @@ export default function ContactSection() {
                   <textarea
                     required
                     rows={4}
+                    maxLength={1500}
                     placeholder="Tell us about what's currently slowing your team down or what software tool you need..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}

@@ -160,7 +160,7 @@ export default function Footer({ onOpenContact }) {
                 <a 
                   href={siteData.brand.linkedin} 
                   target="_blank" 
-                  rel="noreferrer" 
+                  rel="noopener noreferrer" 
                   className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
                 >
                   <LinkedinIcon className="w-3.5 h-3.5 text-brand-400" />
@@ -172,7 +172,7 @@ export default function Footer({ onOpenContact }) {
                 <a 
                   href={siteData.brand.instagram} 
                   target="_blank" 
-                  rel="noreferrer" 
+                  rel="noopener noreferrer" 
                   className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
                 >
                   <InstagramIcon className="w-3.5 h-3.5 text-brand-400" />

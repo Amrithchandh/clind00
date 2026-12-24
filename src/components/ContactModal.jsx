@@ -29,6 +29,19 @@ export default function ContactModal({ isOpen, onClose }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    const trimmedName = formData.name.trim();
+    const trimmedContact = formData.contact.trim();
+    const trimmedNotes = formData.notes.trim();
+    if (!trimmedName || !trimmedContact || !trimmedNotes) return;
+
+    setFormData((prev) => ({
+      ...prev,
+      name: trimmedName,
+      company: prev.company.trim(),
+      contact: trimmedContact,
+      notes: trimmedNotes,
+    }));
+
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
     }
@@ -110,6 +123,7 @@ export default function ContactModal({ isOpen, onClose }) {
             <input
               type="text"
               required
+              maxLength={100}
               placeholder="e.g., Rajesh Kumar"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -123,6 +137,7 @@ export default function ContactModal({ isOpen, onClose }) {
             </label>
             <input
               type="text"
+              maxLength={120}
               placeholder="e.g., Apex Academy or City Motors"
               value={formData.company}
               onChange={(e) => setFormData({ ...formData, company: e.target.value })}
@@ -137,6 +152,7 @@ export default function ContactModal({ isOpen, onClose }) {
             <input
               type="text"
               required
+              maxLength={150}
               placeholder="e.g., rajesh@company.com or +91 98765 43210"
               value={formData.contact}
               onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
@@ -151,6 +167,7 @@ export default function ContactModal({ isOpen, onClose }) {
             <textarea
               required
               rows={3}
+              maxLength={1500}
               placeholder="Tell us about what's currently slowing your team down or what software tool you need..."
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
