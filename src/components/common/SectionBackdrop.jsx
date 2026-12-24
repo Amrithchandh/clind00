@@ -10,30 +10,43 @@ export default function SectionBackdrop({ variant = 'continuous' }) {
     return (
       <>
         <div className="absolute -top-24 right-[-8%] w-[44rem] h-[32rem] bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 -left-24 w-[38rem] h-[28rem] bg-brand-400/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-[45%] -left-24 w-[38rem] h-[28rem] bg-brand-400/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 right-[-6%] w-[40rem] h-[28rem] bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
         <svg
           aria-hidden="true"
-          viewBox="0 0 1440 720"
-          preserveAspectRatio="none"
+          viewBox="0 0 1440 1200"
+          preserveAspectRatio="xMidYMid slice"
           className="absolute inset-0 w-full h-full pointer-events-none"
         >
           <path
-            d="M -40 155 Q 115 135 210 -20"
+            d="M -40 165 Q 115 140 215 -20"
             fill="none"
             stroke="#34d399"
-            strokeOpacity="0.18"
+            strokeOpacity="0.16"
             strokeWidth="1.25"
           />
           <path
-            d="M 880 720 C 1070 675 1190 520 1460 500 L 1460 720 Z"
+            d="M 1480 420 C 1180 460 1010 610 710 700 C 420 785 160 815 -40 935 L -40 1060 C 190 935 470 875 780 785 C 1090 695 1280 560 1480 520 Z"
+            fill="#34d399"
+            fillOpacity="0.05"
+          />
+          <path
+            d="M 1480 385 C 1165 425 995 580 695 670 C 405 755 150 790 -40 910"
+            fill="none"
+            stroke="#34d399"
+            strokeOpacity="0.16"
+            strokeWidth="1.25"
+          />
+          <path
+            d="M 880 1200 C 1070 1145 1190 1020 1460 1000 L 1460 1200 Z"
             fill="#34d399"
             fillOpacity="0.06"
           />
           <path
-            d="M 835 720 C 1045 660 1175 480 1460 455"
+            d="M 835 1200 C 1045 1135 1175 985 1460 960"
             fill="none"
             stroke="#34d399"
-            strokeOpacity="0.18"
+            strokeOpacity="0.16"
             strokeWidth="1.25"
           />
         </svg>

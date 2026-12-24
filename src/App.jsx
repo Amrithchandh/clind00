@@ -47,12 +47,17 @@ export default function App() {
           <PrioritySectors onOpenContact={(sector) => handleOpenContact(sector)} />
         </div>
 
-        {/* 04 / Tell Us About Your Project */}
-        <ContactSection />
-      </main>
+        {/* Continuous Dark Emerald Canvas across Contact & Footer */}
+        <div className="relative bg-[#0c1e22] text-white overflow-hidden">
+          <SectionBackdrop variant="dark" />
 
-      {/* Comprehensive Footer */}
-      <Footer onOpenContact={() => handleOpenContact()} />
+          {/* 04 / Tell Us About Your Project */}
+          <ContactSection />
+
+          {/* Comprehensive Footer */}
+          <Footer onOpenContact={() => handleOpenContact()} />
+        </div>
+      </main>
 
       {/* Interactive Consultation Modal */}
       <ContactModal 
