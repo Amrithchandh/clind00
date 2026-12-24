@@ -14,7 +14,6 @@ export default function ContactSection() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
   const abortControllerRef = useRef(null);
   const isMountedRef = useRef(true);
 
@@ -34,11 +33,7 @@ export default function ContactSection() {
     const trimmedName = formData.name.trim();
     const trimmedEmail = formData.email.trim();
     const trimmedMessage = formData.message.trim();
-    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
-      setErrorMsg('Please fill in your name, contact details, and project message.');
-      return;
-    }
-    setErrorMsg('');
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) return;
 
     setFormData((prev) => ({
       ...prev,
@@ -200,80 +195,67 @@ export default function ContactSection() {
                   </h3>
                 </div>
 
-                {errorMsg && (
-                  <CustomAlert type="error" title="Missing Information" onClose={() => setErrorMsg('')}>
-                    {errorMsg}
-                  </CustomAlert>
-                )}
-
                 {/* Form fields: Name & Business */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="contact-name" className="block font-sans text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                    <label className="block font-sans text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                       Your Name *
                     </label>
                     <input
-                      id="contact-name"
                       type="text"
-                      autoComplete="name"
                       required
                       maxLength={100}
                       placeholder="e.g., Rajesh Kumar"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-sans text-base sm:text-sm focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 focus:outline-none font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-sans text-base sm:text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contact-org" className="block font-sans text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                    <label className="block font-sans text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                       Business / Organization Name
                     </label>
                     <input
-                      id="contact-org"
                       type="text"
-                      autoComplete="organization"
                       maxLength={120}
                       placeholder="e.g., Apex Academy or City Motors"
                       value={formData.organization}
                       onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-sans text-base sm:text-sm focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 focus:outline-none font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-sans text-base sm:text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
                     />
                   </div>
                 </div>
 
                 {/* Email or Phone */}
                 <div>
-                  <label htmlFor="contact-email" className="block font-sans text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block font-sans text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                     Email Address or Phone Number *
                   </label>
                   <input
-                    id="contact-email"
                     type="text"
-                    autoComplete="email"
                     required
                     maxLength={150}
                     placeholder="e.g., rajesh@company.com or +91 98765 43210"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-sans text-base sm:text-sm focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 focus:outline-none font-medium"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-sans text-base sm:text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
                   />
                 </div>
 
                 {/* What challenge are you looking to solve? */}
                 <div>
-                  <label htmlFor="contact-message" className="block font-sans text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block font-sans text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                     What challenge are you looking to solve? *
                   </label>
                   <textarea
-                    id="contact-message"
                     required
                     rows={4}
                     maxLength={1500}
                     placeholder="Tell us about what's currently slowing your team down or what software tool you need..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-sans text-base sm:text-sm focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 focus:outline-none font-medium"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-sans text-base sm:text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
                   ></textarea>
                 </div>
 
