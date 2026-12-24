@@ -1,91 +1,109 @@
 import React from 'react';
 
-const VARIANTS = {
-  hero: {
-    topGlow: '-top-24 right-[-8%] w-[46rem] h-[34rem] bg-emerald-100/55',
-    bottomGlow: '-bottom-32 -left-24 w-[38rem] h-[28rem] bg-emerald-50/90',
-    topArc: 'M -40 155 Q 115 135 210 -20',
-    bottomFill: 'M 880 720 C 1070 675 1190 520 1460 500 L 1460 720 Z',
-    bottomStroke: 'M 835 720 C 1045 660 1175 480 1460 455',
-    fillColor: '#d1fae5',
-    fillOpacity: '0.35',
-    strokeColor: '#10b981',
-    strokeOpacity: '0.24',
-  },
-  lightA: {
-    topGlow: '-top-28 -left-24 w-[40rem] h-[30rem] bg-emerald-100/45',
-    bottomGlow: '-bottom-28 right-[-6%] w-[42rem] h-[30rem] bg-emerald-50/85',
-    topArc: 'M 1480 165 Q 1310 140 1210 -20',
-    bottomFill: 'M -20 520 C 240 535 390 670 590 720 L -20 720 Z',
-    bottomStroke: 'M -20 475 C 260 495 415 655 635 720',
-    fillColor: '#d1fae5',
-    fillOpacity: '0.30',
-    strokeColor: '#10b981',
-    strokeOpacity: '0.20',
-  },
-  lightB: {
-    topGlow: '-top-24 right-[-6%] w-[42rem] h-[30rem] bg-emerald-100/45',
-    bottomGlow: '-bottom-28 -left-24 w-[38rem] h-[28rem] bg-emerald-50/85',
-    topArc: 'M -40 140 Q 120 120 205 -20',
-    bottomFill: 'M 900 720 C 1085 675 1205 535 1460 515 L 1460 720 Z',
-    bottomStroke: 'M 855 720 C 1060 660 1190 495 1460 470',
-    fillColor: '#d1fae5',
-    fillOpacity: '0.30',
-    strokeColor: '#10b981',
-    strokeOpacity: '0.20',
-  },
-  dark: {
-    topGlow: '-top-24 right-[-8%] w-[44rem] h-[32rem] bg-emerald-500/10',
-    bottomGlow: '-bottom-32 -left-24 w-[38rem] h-[28rem] bg-brand-400/10',
-    topArc: 'M -40 155 Q 115 135 210 -20',
-    bottomFill: 'M 880 720 C 1070 675 1190 520 1460 500 L 1460 720 Z',
-    bottomStroke: 'M 835 720 C 1045 660 1175 480 1460 455',
-    fillColor: '#34d399',
-    fillOpacity: '0.07',
-    strokeColor: '#34d399',
-    strokeOpacity: '0.18',
-  },
-};
-
 /**
- * Renders the soft mint ambient washes and sweeping emerald SVG curves behind a section.
+ * Continuous atmospheric mint washes and sweeping emerald SVG curves.
+ * - variant="continuous": spans the entire light page (Hero -> About -> Services -> Who We Help)
+ * - variant="dark": subtle matching curves for the dark Contact & Footer sections
  */
-export default function SectionBackdrop({ variant = 'lightA', visible = true }) {
-  const cfg = VARIANTS[variant] || VARIANTS.lightA;
-  const opacityClass = visible ? 'opacity-100' : 'opacity-0';
+export default function SectionBackdrop({ variant = 'continuous' }) {
+  if (variant === 'dark') {
+    return (
+      <>
+        <div className="absolute -top-24 right-[-8%] w-[44rem] h-[32rem] bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-32 -left-24 w-[38rem] h-[28rem] bg-brand-400/10 rounded-full blur-3xl pointer-events-none" />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 720"
+          preserveAspectRatio="none"
+          className="absolute inset-0 w-full h-full pointer-events-none"
+        >
+          <path
+            d="M -40 155 Q 115 135 210 -20"
+            fill="none"
+            stroke="#34d399"
+            strokeOpacity="0.18"
+            strokeWidth="1.25"
+          />
+          <path
+            d="M 880 720 C 1070 675 1190 520 1460 500 L 1460 720 Z"
+            fill="#34d399"
+            fillOpacity="0.06"
+          />
+          <path
+            d="M 835 720 C 1045 660 1175 480 1460 455"
+            fill="none"
+            stroke="#34d399"
+            strokeOpacity="0.18"
+            strokeWidth="1.25"
+          />
+        </svg>
+      </>
+    );
+  }
 
   return (
     <>
-      <div
-        className={`absolute ${cfg.topGlow} rounded-full blur-3xl pointer-events-none transition-opacity duration-700 ease-out ${opacityClass}`}
-      ></div>
-      <div
-        className={`absolute ${cfg.bottomGlow} rounded-full blur-3xl pointer-events-none transition-opacity duration-700 ease-out ${opacityClass}`}
-      ></div>
+      {/* Continuous ambient mint glows spaced evenly down the page */}
+      <div className="absolute -top-24 right-[-8%] w-[46rem] h-[34rem] bg-emerald-100/55 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-[22%] -left-28 w-[38rem] h-[28rem] bg-emerald-50/90 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-[52%] right-[-10%] w-[42rem] h-[32rem] bg-emerald-100/45 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-[-6%] -left-20 w-[40rem] h-[30rem] bg-emerald-50/85 rounded-full blur-3xl pointer-events-none" />
 
+      {/* Continuous flowing emerald curves across the full light canvas */}
       <svg
         aria-hidden="true"
-        viewBox="0 0 1440 720"
+        viewBox="0 0 1440 2400"
         preserveAspectRatio="none"
-        className={`absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-700 ease-out ${opacityClass}`}
+        className="absolute inset-0 w-full h-full pointer-events-none"
       >
+        {/* Top-left Hero arc */}
         <path
-          d={cfg.topArc}
+          d="M -40 165 Q 115 140 215 -20"
           fill="none"
-          stroke={cfg.strokeColor}
-          strokeOpacity={cfg.strokeOpacity}
+          stroke="#10b981"
+          strokeOpacity="0.22"
           strokeWidth="1.25"
         />
+
+        {/* Hero bottom-right wave flowing continuously into About & Services */}
         <path
-          d={cfg.bottomFill}
-          fill={cfg.fillColor}
-          fillOpacity={cfg.fillOpacity}
+          d="M 1480 430 C 1180 460 1030 620 760 760 C 480 905 160 940 -40 1120 L -40 1320 C 200 1140 540 1060 860 900 C 1160 750 1310 610 1480 575 Z"
+          fill="#d1fae5"
+          fillOpacity="0.30"
         />
         <path
-          d={cfg.bottomStroke}
+          d="M 1480 390 C 1160 425 1005 595 735 735 C 455 880 145 920 -40 1095"
           fill="none"
-          stroke={cfg.strokeColor}
-          strokeOpacity={cfg.strokeOpacity}
+          stroke="#10b981"
+          strokeOpacity="0.22"
+          strokeWidth="1.25"
+        />
+
+        {/* Lower continuation ribbon sweeping across Services -> Who We Help */}
+        <path
+          d="M -40 1540 C 260 1620 520 1500 840 1640 C 1130 1765 1290 1930 1480 1890 L 1480 2120 C 1250 2140 1060 1960 760 1825 C 460 1690 210 1785 -40 1705 Z"
+          fill="#d1fae5"
+          fillOpacity="0.24"
+        />
+        <path
+          d="M -40 1510 C 260 1590 520 1470 845 1610 C 1135 1735 1295 1900 1480 1860"
+          fill="none"
+          stroke="#10b981"
+          strokeOpacity="0.18"
+          strokeWidth="1.25"
+        />
+
+        {/* Bottom-right soft wave leading cleanly into the dark Contact section */}
+        <path
+          d="M 860 2400 C 1075 2340 1210 2215 1480 2195 L 1480 2400 Z"
+          fill="#d1fae5"
+          fillOpacity="0.34"
+        />
+        <path
+          d="M 815 2400 C 1045 2325 1190 2180 1480 2155"
+          fill="none"
+          stroke="#10b981"
+          strokeOpacity="0.22"
           strokeWidth="1.25"
         />
       </svg>

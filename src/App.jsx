@@ -7,6 +7,7 @@ import AboutClarivens from './components/AboutClarivens';
 import ContactSection from './components/ContactSection';
 import ContactModal from './components/ContactModal';
 import Footer from './components/Footer';
+import SectionBackdrop from './components/common/SectionBackdrop';
 
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -29,19 +30,24 @@ export default function App() {
 
       {/* Main Content */}
       <main>
-        {/* Hero Section with Realistic Operations Dashboard Preview */}
-        <Hero onOpenContact={() => handleOpenContact()} />
+        {/* Continuous White + Mint Wave Canvas across all main sections */}
+        <div className="relative bg-white overflow-hidden">
+          <SectionBackdrop variant="continuous" />
 
-        {/* 01 / About Clarivens: Company Story & Principles */}
-        <AboutClarivens />
+          {/* Hero Section */}
+          <Hero onOpenContact={() => handleOpenContact()} />
 
-        {/* 02 / What We Do: 4 Everyday Software Solutions */}
-        <Services onOpenContact={(srv) => handleOpenContact(srv)} />
+          {/* 01 / About Clarivens */}
+          <AboutClarivens />
 
-        {/* 03 / Who We Help: Tailored Industry Solutions */}
-        <PrioritySectors onOpenContact={(sector) => handleOpenContact(sector)} />
+          {/* 02 / What We Do */}
+          <Services onOpenContact={(srv) => handleOpenContact(srv)} />
 
-        {/* 04 / Tell Us About Your Project: Free Consultation & Inquiry */}
+          {/* 03 / Who We Help */}
+          <PrioritySectors onOpenContact={(sector) => handleOpenContact(sector)} />
+        </div>
+
+        {/* 04 / Tell Us About Your Project */}
         <ContactSection />
       </main>
 

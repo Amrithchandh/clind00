@@ -81,13 +81,14 @@ export default function ContactSection() {
           
           {/* Left Column: Heading and Direct Reach */}
           <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left space-y-8">
-            <div className="space-y-3">
+            <div className="space-y-4">
               <h2 className="font-display text-2xl sm:text-3xl lg:text-[30px] xl:text-[34px] font-black tracking-tight text-white leading-[1.18]">
                 READY TO REPLACE <br />
                 PAPERWORK &amp; <br />
                 <span className="font-display font-black text-brand-400">SPREADSHEETS?</span>
               </h2>
-              <p className="font-sans text-slate-300 text-base sm:text-lg leading-relaxed pt-2">
+              <div className="w-12 h-[3px] bg-brand-400 rounded-full" />
+              <p className="font-sans text-slate-300 text-base sm:text-lg leading-relaxed pt-1">
                 {siteData.ctaSection.description}
               </p>
             </div>
@@ -251,7 +252,7 @@ export default function ContactSection() {
                   variant="primary"
                   size="md"
                   icon={ArrowUpRight}
-                  className="w-full py-3.5 font-ui font-bold text-xs tracking-wide"
+                  className="w-full py-3.5 rounded-full bg-[#064e3b] hover:bg-[#043d2e] border-[#064e3b] font-ui font-bold text-xs tracking-wide"
                 >
                   {siteData.ctaSection.buttonText}
                 </CustomButton>
