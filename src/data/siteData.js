@@ -28,13 +28,13 @@ export const siteData = {
   },
   services: {
     headline: "SIMPLE DIGITAL TOOLS TO REPLACE MESSY PAPERWORK.",
-    description: "We don't build bloated software full of buttons you don't need. We build 3 practical everyday solutions designed around how your team actually works.",
+    description: "We build focused, everyday web applications designed around how your team actually works.",
     list: [
       {
         id: "custom-web-apps",
         title: "Custom Web Applications",
-        tagline: "Simple software tailored to your specific daily operations.",
-        desc: "Instead of forcing your staff to learn complicated off-the-shelf software, we build clean web tools designed around how you already run your business—accessible securely on any computer, tablet, or phone.",
+        tagline: "Software tailored to your daily operations.",
+        desc: "Instead of forcing your staff to learn bloated off-the-shelf software, we build clean web tools around how you already run your business, accessible securely on any computer, tablet, or phone.",
         benefits: [
           "Accessible anywhere on phone, tablet, or PC",
           "Clean layout with zero confusing clutter",
@@ -73,7 +73,6 @@ export const siteData = {
   },
   prioritySectors: {
     headline: "PRACTICAL SOLUTIONS FOR GROWING BUSINESSES.",
-    description: "We help institutions, workshops, and business owners replace manual chaos with reliable, everyday software.",
     sectors: [
       {
         id: "schools-colleges",
@@ -84,8 +83,7 @@ export const siteData = {
           { title: "Daily Attendance Tracking", desc: "Fast roll-call and biometric device tracking with zero lost sheets." },
           { title: "Fee & Payment Records", desc: "Clear tracking of paid and pending fees with automated reminder notices." },
           { title: "Instant Reports", desc: "Generate printable student reports and attendance summaries in 1 click." }
-        ],
-        tags: ["Student Profiles", "Staff Attendance", "Fee Records", "Printable Reports"]
+        ]
       },
       {
         id: "workshops-service-centers",
@@ -96,8 +94,7 @@ export const siteData = {
           { title: "Work-in-Progress Board", desc: "A visual screen showing every job status, assigned technician, and pickup time." },
           { title: "Parts & Labor Tracking", desc: "Log parts used on each vehicle so invoices calculate automatically." },
           { title: "Automatic Customer SMS", desc: "Notify customers automatically when their vehicle or machine is ready for pickup." }
-        ],
-        tags: ["Digital Job Cards", "Live Status Board", "Parts & Billing", "Customer SMS Alerts"]
+        ]
       },
       {
         id: "growing-businesses",
@@ -108,8 +105,7 @@ export const siteData = {
           { title: "Centralized Customer Files", desc: "Never lose a client quote, history note, or contact number again." },
           { title: "Team Task Management", desc: "Assign work to your team and see what's done without constant follow-up calls." },
           { title: "1-Click PDF Invoicing", desc: "Create and email clean invoices and receipts without manual formatting." }
-        ],
-        tags: ["Daily Dashboard", "Customer History", "Team Tasks", "1-Click Invoicing"]
+        ]
       }
     ]
   },
@@ -122,7 +118,7 @@ export const siteData = {
       },
       {
         title: "Direct Support From Day One",
-        text: "You communicate directly with the developers building your software—no middlemen or confusing ticket queues."
+        text: "You communicate directly with the developers building your software, with no middlemen or confusing ticket queues."
       },
       {
         title: "100% Owned by You",
@@ -132,7 +128,7 @@ export const siteData = {
   },
   ctaSection: {
     headline: "READY TO REPLACE PAPERWORK AND SPREADSHEETS?",
-    description: "Tell us what's slowing your team down. We'll listen, share practical ideas, and provide a clear quote—free of charge and without any pressure.",
+    description: "Tell us what is slowing your team down. We will listen, share practical ideas, and provide a clear quote with zero obligation.",
     buttonText: "Get in Touch"
   }
 };

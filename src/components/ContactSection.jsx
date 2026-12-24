@@ -93,7 +93,7 @@ export default function ContactSection() {
 
             {/* Direct Channels */}
             <div className="p-6 rounded-2xl bg-petrol-950/70 border border-petrol-800 space-y-4">
-              <div className="font-heading text-xs font-bold uppercase tracking-wider text-brand-400">
+              <div className="font-ui text-xs font-bold uppercase tracking-wider text-brand-400">
                 Direct Contact
               </div>
 

@@ -54,7 +54,7 @@ export default function Footer({ onOpenContact }) {
 
           <div className="md:col-span-6 flex flex-col sm:flex-row sm:items-center sm:justify-end gap-4 text-left sm:text-right">
             <div>
-              <div className="font-heading text-xs font-bold text-slate-400 uppercase tracking-wider">
+              <div className="font-ui text-xs font-bold text-slate-400 uppercase tracking-wider">
                 Headquarters &amp; Reach
               </div>
               <div className="text-sm font-sans text-slate-200 mt-0.5">
@@ -76,7 +76,7 @@ export default function Footer({ onOpenContact }) {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-12 border-b border-petrol-800/80 text-left">
           
           <div>
-            <div className="font-heading text-xs font-bold tracking-wider text-brand-400 uppercase mb-4">
+            <div className="font-ui text-xs font-bold tracking-wider text-brand-400 uppercase mb-4">
               Navigation
             </div>
             <ul className="space-y-2.5 text-xs text-slate-400 font-medium font-sans">
@@ -91,7 +91,7 @@ export default function Footer({ onOpenContact }) {
           </div>
 
           <div>
-            <div className="font-heading text-xs font-bold tracking-wider text-brand-400 uppercase mb-4">
+            <div className="font-ui text-xs font-bold tracking-wider text-brand-400 uppercase mb-4">
               Who We Help
             </div>
             <ul className="space-y-2.5 text-xs text-slate-400 font-medium font-sans">
@@ -114,7 +114,7 @@ export default function Footer({ onOpenContact }) {
           </div>
 
           <div>
-            <div className="font-heading text-xs font-bold tracking-wider text-brand-400 uppercase mb-4">
+            <div className="font-ui text-xs font-bold tracking-wider text-brand-400 uppercase mb-4">
               What We Do
             </div>
             <ul className="space-y-2.5 text-xs text-slate-400 font-medium font-sans">
@@ -137,7 +137,7 @@ export default function Footer({ onOpenContact }) {
           </div>
 
           <div>
-            <div className="font-heading text-xs font-bold tracking-wider text-brand-400 uppercase mb-4">
+            <div className="font-ui text-xs font-bold tracking-wider text-brand-400 uppercase mb-4">
               Connect
             </div>
             <ul className="space-y-2.5 text-xs text-slate-400 font-medium font-sans">

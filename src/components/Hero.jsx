@@ -16,7 +16,7 @@ export default function Hero({ onOpenContact }) {
   return (
     <section 
       id="hero" 
-      className="relative pt-24 pb-12 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-16 bg-[#F8FAFC] overflow-hidden border-b border-slate-200/80"
+      className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 bg-[#F8FAFC] overflow-hidden border-b border-slate-200/80"
     >
       {/* Subtle architectural backdrop */}
       <div 

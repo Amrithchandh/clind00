@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import ScrollReveal from './common/ScrollReveal';
 
@@ -7,24 +7,17 @@ export default function PrioritySectors({ onOpenContact }) {
   return (
     <section 
       id="solutions" 
-      className="py-14 sm:py-16 lg:py-20 bg-[#F8FAFC] border-b border-slate-200/80 relative overflow-hidden font-sans"
+      className="py-16 sm:py-20 lg:py-24 bg-white border-b border-slate-200/80 relative overflow-hidden font-sans"
     >
       <div className="site-container">
         
         {/* Section Header */}
         <ScrollReveal direction="up" delay={0}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-10 sm:mb-12 text-left">
-            <div className="lg:col-span-7 space-y-3">
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-black leading-[1.15]">
-                PRACTICAL SOLUTIONS FOR <br className="hidden sm:inline" />
-                <span className="font-display font-bold text-brand-600">GROWING BUSINESSES.</span>
-              </h2>
-            </div>
-            <div className="lg:col-span-5">
-              <p className="font-sans text-slate-600 text-sm sm:text-base leading-relaxed">
-                {siteData.prioritySectors.description}
-              </p>
-            </div>
+          <div className="mb-10 sm:mb-12 text-left max-w-3xl">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-black leading-[1.15]">
+              PRACTICAL SOLUTIONS FOR <br className="hidden sm:inline" />
+              <span className="font-display font-bold text-brand-600">GROWING BUSINESSES.</span>
+            </h2>
           </div>
         </ScrollReveal>
 
@@ -33,24 +26,23 @@ export default function PrioritySectors({ onOpenContact }) {
           {siteData.prioritySectors.sectors.map((sector, idx) => {
             return (
               <ScrollReveal key={sector.id} direction="up" delay={idx * 60} className="h-full">
-                <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 sm:p-7 flex flex-col justify-between text-left h-full hover:shadow-md transition-shadow">
+                <div className="bg-[#F8FAFC]/80 rounded-2xl border border-slate-200/90 p-6 sm:p-7 flex flex-col justify-between text-left h-full hover:border-slate-300 transition-colors">
                   <div>
                     <h3 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-slate-900 mb-2">
                       {sector.title}
                     </h3>
-                    <p className="font-sans text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed">
+                    <p className="font-sans text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
                       {sector.subtitle}
                     </p>
 
                     {/* Core Practical Capabilities */}
-                    <div className="space-y-3 pt-3 border-t border-slate-100 mb-6">
+                    <div className="space-y-4 pt-5 border-t border-slate-200/80 mb-6">
                       {sector.capabilities.map((cap) => (
-                        <div key={cap.title} className="text-xs">
-                          <div className="font-heading font-bold text-slate-900 flex items-center gap-1.5 mb-0.5">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-brand-600 flex-shrink-0" />
-                            <span>{cap.title}</span>
+                        <div key={cap.title} className="space-y-0.5">
+                          <div className="font-ui text-xs sm:text-sm font-bold text-slate-900">
+                            {cap.title}
                           </div>
-                          <p className="font-sans text-slate-500 pl-5 leading-relaxed text-[11px]">
+                          <p className="font-sans text-slate-600 leading-relaxed text-xs">
                             {cap.desc}
                           </p>
                         </div>
@@ -58,20 +50,8 @@ export default function PrioritySectors({ onOpenContact }) {
                     </div>
                   </div>
 
-                  <div>
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-1.5 pt-4 border-t border-slate-100 mb-4">
-                      {sector.tags.map((tag) => (
-                        <span 
-                          key={tag}
-                          className="font-sans text-[11px] font-medium text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Bottom Action */}
+                  {/* Bottom Action */}
+                  <div className="pt-4 border-t border-slate-200/80">
                     <button
                       onClick={() => onOpenContact(sector.title)}
                       className="inline-flex items-center gap-1.5 font-sans text-xs font-bold text-brand-700 hover:text-brand-900 transition-colors"

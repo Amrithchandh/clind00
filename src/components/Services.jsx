@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import ScrollReveal from './common/ScrollReveal';
 
@@ -9,49 +9,49 @@ export default function Services({ onOpenContact }) {
   return (
     <section 
       id="services" 
-      className="py-14 sm:py-16 lg:py-20 bg-white border-b border-slate-200/80 relative overflow-hidden font-sans"
+      className="py-16 sm:py-20 lg:py-24 bg-[#F8FAFC] border-b border-slate-200/80 relative overflow-hidden font-sans"
     >
       <div className="site-container">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           
-          {/* Left Column: Fixed / Sticky Information */}
-          <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left space-y-6">
+          {/* Left Column */}
+          <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left space-y-5">
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-black leading-[1.15]">
               SIMPLE DIGITAL TOOLS <br />
               <span className="font-display font-bold text-brand-600">TO REPLACE PAPERWORK.</span>
             </h2>
 
-            <p className="font-sans text-slate-600 text-base leading-relaxed">
+            <p className="font-sans text-slate-600 text-base leading-relaxed max-w-md">
               {siteData.services.description}
             </p>
           </ScrollReveal>
 
           {/* Right Column: Expandable Service List */}
           <ScrollReveal direction="up" delay={150} className="lg:col-span-7">
-            <div className="divide-y divide-slate-200">
+            <div className="bg-white rounded-2xl border border-slate-200/90 divide-y divide-slate-200 px-6 sm:px-8">
             {siteData.services.list.map((service, index) => {
               const isExpanded = expandedService === index;
 
               return (
                 <div 
                   key={service.id}
-                  className="py-5 transition-colors group cursor-pointer"
+                  className="py-6 transition-colors group cursor-pointer"
                   onClick={() => setExpandedService(isExpanded ? -1 : index)}
                 >
-                  <div className="flex items-center justify-between text-left">
+                  <div className="flex items-center justify-between gap-4 text-left">
                     <div>
                       <h3 className={`font-heading text-lg sm:text-xl font-bold tracking-tight transition-colors ${
                         isExpanded ? 'text-brand-600' : 'text-slate-900 group-hover:text-petrol-800'
                       }`}>
                         {service.title}
                       </h3>
-                      <p className="font-sans text-xs text-slate-500 mt-0.5">
+                      <p className="font-sans text-xs sm:text-sm text-slate-500 mt-1">
                         {service.tagline}
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center flex-shrink-0">
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center border transition-all ${
                         isExpanded
                           ? 'bg-petrol-900 text-white border-petrol-900 rotate-45'
@@ -69,18 +69,17 @@ export default function Services({ onOpenContact }) {
                         {service.desc}
                       </p>
 
-                      {/* Benefits Checklist */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 font-sans">
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 pt-1 font-sans">
                         {service.benefits.map((b) => (
-                          <div key={b} className="flex items-center gap-2 text-xs text-slate-700">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+                          <li key={b} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                            <span className="w-1.5 h-1.5 rounded-full bg-brand-600 flex-shrink-0 mt-1.5"></span>
                             <span>{b}</span>
-                          </div>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
 
                       <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-100">
-                        <span className="font-sans text-xs font-semibold text-brand-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                        <span className="font-sans text-xs font-medium text-slate-500">
                           {service.outcome}
                         </span>
 
@@ -89,7 +88,7 @@ export default function Services({ onOpenContact }) {
                             e.stopPropagation();
                             onOpenContact(service.title);
                           }}
-                          className="inline-flex items-center gap-1.5 font-sans text-xs font-bold text-petrol-900 hover:text-brand-600"
+                          className="inline-flex items-center gap-1.5 font-sans text-xs font-bold text-petrol-900 hover:text-brand-600 transition-colors"
                         >
                           <span>Ask about this solution</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
