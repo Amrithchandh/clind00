@@ -2,16 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'SERPENTINE';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: local('SERPENTINE'), url('https://fonts.cdnfonts.com/s/42092/Serpentine-yw3n3.woff') format('woff');
+}
+
 @layer base {
   body {
     font-family: 'Satoshi', system-ui, -apple-system, sans-serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
-  h1, h2 {
+  h1, h2, h3, h4, h5, h6 {
     font-family: 'SERPENTINE', 'Russo One', 'Cabinet Grotesk', system-ui, -apple-system, sans-serif;
-  }
-  h3, h4, h5, h6 {
-    font-family: 'Cabinet Grotesk', system-ui, -apple-system, sans-serif;
   }
 }
 

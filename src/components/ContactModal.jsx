@@ -95,7 +95,7 @@ export default function ContactModal({ isOpen, onClose }) {
               variant="primary"
               size="md"
               onClick={handleClose}
-              className="font-heading font-semibold"
+              className="font-ui font-semibold"
             >
               Close Window
             </CustomButton>
@@ -166,7 +166,7 @@ export default function ContactModal({ isOpen, onClose }) {
               loading={loading}
               disabled={loading}
               icon={ArrowUpRight}
-              className="w-full py-3.5 font-heading font-bold text-xs tracking-wide"
+              className="w-full py-3.5 font-ui font-bold text-xs tracking-wide"
             >
               Get in Touch
             </CustomButton>

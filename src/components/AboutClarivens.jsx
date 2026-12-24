@@ -17,7 +17,7 @@ export default function AboutClarivens() {
           <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left space-y-4">
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-black leading-[1.15]">
               DEPENDABLE SOFTWARE <br />
-              <span className="font-displayGreen font-black text-brand-600">WITHOUT THE HEADACHE.</span>
+              <span className="font-display font-bold text-brand-600">WITHOUT THE HEADACHE.</span>
             </h2>
             <p className="font-sans text-slate-600 text-base sm:text-lg leading-relaxed pt-1">
               {siteData.about.copy}

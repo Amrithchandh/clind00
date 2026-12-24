@@ -113,7 +113,7 @@ export default function Navbar({ onOpenContact }) {
               size="sm"
               onClick={onOpenContact}
               icon={ArrowUpRight}
-              className="group px-4 py-2 font-heading text-xs font-bold tracking-wide"
+              className="group px-4 py-2 font-ui text-xs font-bold tracking-wide"
             >
               Get in Touch
             </CustomButton>

@@ -17,7 +17,7 @@ export default function PrioritySectors({ onOpenContact }) {
             <div className="lg:col-span-7 space-y-3">
               <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-black leading-[1.15]">
                 PRACTICAL SOLUTIONS FOR <br className="hidden sm:inline" />
-                <span className="font-displayGreen font-black text-brand-600">GROWING BUSINESSES.</span>
+                <span className="font-display font-bold text-brand-600">GROWING BUSINESSES.</span>
               </h2>
             </div>
             <div className="lg:col-span-5">

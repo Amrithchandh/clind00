@@ -49,7 +49,7 @@ export default function Hero({ onOpenContact }) {
             <h1 className="font-display text-3xl sm:text-4xl lg:text-[44px] xl:text-[50px] font-bold tracking-tight text-black leading-[1.12]">
               {siteData.hero.headlineLine1}
             </h1>
-            <h1 className="font-displayGreen text-3xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-black tracking-tight text-brand-600 leading-[1.1]">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[44px] xl:text-[50px] font-bold tracking-tight text-brand-600 leading-[1.12]">
               {siteData.hero.headlineLine2}
             </h1>
           </div>
@@ -74,7 +74,7 @@ export default function Hero({ onOpenContact }) {
               size="lg"
               onClick={onOpenContact}
               icon={ArrowRight}
-              className="group px-7 py-3.5 font-heading font-bold shadow-sm"
+              className="group px-7 py-3.5 font-ui font-bold shadow-sm"
             >
               {siteData.hero.ctaPrimary}
             </CustomButton>
@@ -87,7 +87,7 @@ export default function Hero({ onOpenContact }) {
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
               icon={ArrowUpRight}
-              className="group px-6 py-3.5 font-heading font-semibold"
+              className="group px-6 py-3.5 font-ui font-semibold"
             >
               {siteData.hero.ctaSecondary}
             </CustomButton>
