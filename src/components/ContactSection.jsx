@@ -4,8 +4,10 @@ import { siteData } from '../data/siteData';
 import ScrollReveal from './common/ScrollReveal';
 import CustomButton from './ui/CustomButton';
 import CustomAlert from './ui/CustomAlert';
+import FlowingLinesCanvas from './common/FlowingLinesCanvas';
 
 export default function ContactSection() {
+  const sectionRef = useRef(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -82,22 +84,33 @@ export default function ContactSection() {
 
   return (
     <section 
+      ref={sectionRef}
       id="contact" 
-      className="scroll-mt-16 min-h-[calc(100vh-4rem)] min-h-[calc(100svh-4rem)] pt-10 pb-12 sm:pt-12 sm:pb-16 text-white relative font-sans"
+      className="scroll-mt-16 min-h-[calc(100vh-4rem)] min-h-[calc(100svh-4rem)] flex flex-col justify-center py-12 sm:py-16 text-white relative overflow-hidden font-sans"
     >
-      <div className="relative site-container">
+      <FlowingLinesCanvas
+        containerRef={sectionRef}
+        color="#34d399"
+        centerRatio={0.52}
+        spreadRatio={0.68}
+        maxSpreadPx={420}
+        minOpacity={0.06}
+        maxOpacity={0.3}
+        phaseOffset={5.5}
+      />
+      <div className="relative z-10 site-container">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           
           {/* Left Column: Heading and Direct Reach */}
-          <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left space-y-5 sm:space-y-6">
-            <div className="space-y-3">
-              <h2 className="font-display text-[clamp(1.25rem,2.4vw,2.125rem)] font-black tracking-tight text-white leading-[1.18]">
+          <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left flex flex-col justify-between gap-6">
+            <div className="space-y-4">
+              <h2 className="font-display text-[clamp(1.5rem,2.8vw,2.45rem)] font-black tracking-tight text-white leading-[1.16]">
                 READY TO REPLACE <br />
                 PAPERWORK &amp; <br />
                 <span className="font-display font-black text-brand-400">SPREADSHEETS?</span>
               </h2>
-              <div className="w-12 h-[3px] bg-brand-400 rounded-full" />
+              <div className="w-14 h-[3px] bg-brand-400 rounded-full" />
               <p className="font-sans text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed pt-1">
                 {siteData.ctaSection.description}
               </p>

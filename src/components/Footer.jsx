@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { ArrowUp, ArrowUpRight, Mail, Phone } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import { LogoMark } from './Navbar';
+import FlowingLinesCanvas from './common/FlowingLinesCanvas';
 
 const LinkedinIcon = ({ className = "w-3.5 h-3.5" }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -18,13 +19,26 @@ const InstagramIcon = ({ className = "w-3.5 h-3.5" }) => (
 );
 
 export default function Footer({ onOpenContact }) {
+  const footerRef = useRef(null);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="text-white relative font-sans">
-      <div className="relative site-container pt-8 pb-6 border-t border-petrol-800/70">
+    <footer ref={footerRef} className="text-white relative overflow-hidden font-sans">
+      <FlowingLinesCanvas
+        containerRef={footerRef}
+        color="#34d399"
+        lineCount={16}
+        centerRatio={0.55}
+        spreadRatio={0.65}
+        maxSpreadPx={240}
+        minOpacity={0.05}
+        maxOpacity={0.24}
+        phaseOffset={0.9}
+      />
+      <div className="relative z-10 site-container pt-8 pb-6 border-t border-petrol-800/70">
         
         {/* Upper Footer: Brand & Mission */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 pb-6 border-b border-petrol-800/80 items-start">

@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import { usePointerSpotlight, useMicroShift } from '../utils/pointerEffects';
+import FlowingLinesCanvas from './common/FlowingLinesCanvas';
 
 function ServiceRow({ service, isExpanded, onToggle, onOpenContact }) {
   const spotlightRef = usePointerSpotlight();
@@ -11,7 +12,7 @@ function ServiceRow({ service, isExpanded, onToggle, onOpenContact }) {
   return (
     <div
       ref={spotlightRef}
-      className="spotlight-card overflow-hidden rounded-xl px-3 -mx-3 sm:px-4 sm:-mx-4 py-5 transition-colors duration-150 motion-reduce:transition-none group"
+      className="spotlight-card overflow-hidden rounded-xl px-3 -mx-3 sm:px-4 sm:-mx-4 py-6 sm:py-7 transition-colors duration-150 motion-reduce:transition-none group"
     >
       <button
         type="button"
@@ -90,24 +91,36 @@ function ServiceRow({ service, isExpanded, onToggle, onOpenContact }) {
 
 export default function Services({ onOpenContact }) {
   const [expandedService, setExpandedService] = useState(0);
+  const sectionRef = useRef(null);
 
   return (
     <section
+      ref={sectionRef}
       id="services"
-      className="scroll-mt-16 min-h-[calc(100vh-4rem)] min-h-[calc(100svh-4rem)] pt-10 pb-12 sm:pt-12 sm:pb-16 relative font-sans"
+      className="scroll-mt-16 min-h-[calc(100vh-4rem)] min-h-[calc(100svh-4rem)] flex flex-col justify-center py-12 sm:py-16 lg:py-20 relative overflow-hidden font-sans"
     >
-      <div className="relative site-container">
+      <FlowingLinesCanvas
+        containerRef={sectionRef}
+        centerRatio={0.52}
+        spreadRatio={0.68}
+        maxSpreadPx={420}
+        minOpacity={0.05}
+        maxOpacity={0.28}
+        phaseOffset={2.8}
+      />
+      <div className="relative z-10 site-container">
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
           {/* Left Column: Information */}
-          <div className="lg:col-span-5 text-left space-y-3 sm:space-y-4">
-            <h2 className="font-display text-[clamp(1.25rem,2.4vw,2.125rem)] font-black tracking-tight text-black leading-[1.18]">
+          <div className="lg:col-span-5 text-left space-y-4 sm:space-y-5">
+            <h2 className="font-display text-[clamp(1.5rem,3vw,2.65rem)] font-black tracking-tight text-black leading-[1.15]">
               SIMPLE DIGITAL TOOLS <br />
               <span className="font-display font-black text-brand-600">TO REPLACE PAPERWORK.</span>
             </h2>
+            <div className="w-14 h-[3px] bg-brand-600 rounded-full" />
 
-            <p className="font-sans text-slate-600 text-base leading-relaxed">
+            <p className="font-sans text-slate-600 text-base sm:text-lg leading-relaxed">
               {siteData.services.description}
             </p>
           </div>
