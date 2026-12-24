@@ -113,7 +113,7 @@ export default function ContactModal({ isOpen, onClose }) {
               placeholder="e.g., Rajesh Kumar"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-slate-300 font-sans focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
+              className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-lg border border-slate-300 font-sans focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
             />
           </div>
 
@@ -126,7 +126,7 @@ export default function ContactModal({ isOpen, onClose }) {
               placeholder="e.g., Apex Academy or City Motors"
               value={formData.company}
               onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-              className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-slate-300 font-sans focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
+              className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-lg border border-slate-300 font-sans focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
             />
           </div>
 
@@ -140,7 +140,7 @@ export default function ContactModal({ isOpen, onClose }) {
               placeholder="e.g., rajesh@company.com or +91 98765 43210"
               value={formData.contact}
               onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
-              className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-slate-300 font-sans focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
+              className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-lg border border-slate-300 font-sans focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
             />
           </div>
 
@@ -154,7 +154,7 @@ export default function ContactModal({ isOpen, onClose }) {
               placeholder="Tell us about what's currently slowing your team down or what software tool you need..."
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-              className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-slate-300 font-sans focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
+              className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-lg border border-slate-300 font-sans focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
             ></textarea>
           </div>
 

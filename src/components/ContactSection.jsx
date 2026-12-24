@@ -80,7 +80,7 @@ export default function ContactSection() {
           {/* Left Column: Heading and Direct Reach */}
           <ScrollReveal direction="up" delay={0} className="lg:col-span-5 text-left space-y-6 sm:space-y-8">
             <div className="space-y-4">
-              <h2 className="font-display text-xl sm:text-3xl lg:text-[30px] xl:text-[34px] font-black tracking-tight text-white leading-[1.18]">
+              <h2 className="font-display text-[clamp(1.25rem,2.4vw,2.125rem)] font-black tracking-tight text-white leading-[1.18]">
                 READY TO REPLACE <br />
                 PAPERWORK &amp; <br />
                 <span className="font-display font-black text-brand-400">SPREADSHEETS?</span>
@@ -98,20 +98,20 @@ export default function ContactSection() {
               </div>
 
               <div className="space-y-4 font-sans text-sm sm:text-base text-slate-200 font-medium">
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <Mail className="w-5 h-5 text-brand-400 flex-shrink-0" />
+                <div className="flex items-start gap-3.5 min-w-0">
+                  <Mail className="w-5 h-5 text-brand-400 flex-shrink-0 mt-0.5" />
                   <a href={`mailto:${siteData.brand.email}`} className="hover:text-white transition-colors break-all">
                     {siteData.brand.email}
                   </a>
                 </div>
-                <div className="flex items-center gap-3.5">
-                  <Phone className="w-5 h-5 text-brand-400 flex-shrink-0" />
+                <div className="flex items-start gap-3.5">
+                  <Phone className="w-5 h-5 text-brand-400 flex-shrink-0 mt-0.5" />
                   <a href={`tel:${siteData.brand.phoneRaw}`} className="hover:text-white transition-colors">
                     {siteData.brand.phone}
                   </a>
                 </div>
-                <div className="flex items-center gap-3.5">
-                  <MapPin className="w-5 h-5 text-brand-400 flex-shrink-0" />
+                <div className="flex items-start gap-3.5">
+                  <MapPin className="w-5 h-5 text-brand-400 flex-shrink-0 mt-0.5" />
                   <span>{siteData.brand.location}</span>
                 </div>
               </div>
@@ -195,7 +195,7 @@ export default function ContactSection() {
                       placeholder="e.g., Rajesh Kumar"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-sans text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-sans text-base sm:text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
                     />
                   </div>
 
@@ -208,7 +208,7 @@ export default function ContactSection() {
                       placeholder="e.g., Apex Academy or City Motors"
                       value={formData.organization}
                       onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-sans text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-sans text-base sm:text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
                     />
                   </div>
                 </div>
@@ -224,7 +224,7 @@ export default function ContactSection() {
                     placeholder="e.g., rajesh@company.com or +91 98765 43210"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-sans text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-sans text-base sm:text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
                   />
                 </div>
 
@@ -239,7 +239,7 @@ export default function ContactSection() {
                     placeholder="Tell us about what's currently slowing your team down or what software tool you need..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-sans text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-sans text-base sm:text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none font-medium"
                   ></textarea>
                 </div>
 

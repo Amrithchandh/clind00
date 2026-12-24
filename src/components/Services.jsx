@@ -16,7 +16,7 @@ export default function Services({ onOpenContact }) {
 
           {/* Left Column: Information */}
           <div className="lg:col-span-5 text-left space-y-4 sm:space-y-5">
-            <h2 className="font-display text-xl sm:text-3xl lg:text-[30px] xl:text-[34px] font-black tracking-tight text-black leading-[1.18]">
+            <h2 className="font-display text-[clamp(1.25rem,2.4vw,2.125rem)] font-black tracking-tight text-black leading-[1.18]">
               SIMPLE DIGITAL TOOLS <br />
               <span className="font-display font-black text-brand-600">TO REPLACE PAPERWORK.</span>
             </h2>

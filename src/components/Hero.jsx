@@ -7,17 +7,17 @@ export default function Hero({ onOpenContact }) {
   return (
     <section
       id="hero"
-      className="relative scroll-mt-16 min-h-[100svh] flex items-center pt-20 pb-12 sm:pt-24 sm:pb-16"
+      className="relative scroll-mt-16 min-h-screen min-h-[100svh] flex items-center pt-24 pb-12 sm:pt-24 sm:pb-16"
     >
       <div className="relative site-container w-full">
         <div className="space-y-4 sm:space-y-5 text-left">
 
           {/* Main Headline */}
           <div className="space-y-1.5">
-            <h1 className="font-display text-[20px] min-[380px]:text-[23px] sm:text-3xl md:text-[32px] lg:text-[34px] xl:text-[40px] font-black tracking-tight text-black leading-[1.18] break-words">
+            <h1 className="font-display text-[clamp(1.25rem,3.4vw,2.5rem)] font-black tracking-tight text-black leading-[1.18] break-words">
               {siteData.hero.headlineLine1}
             </h1>
-            <h1 className="font-display text-[20px] min-[380px]:text-[23px] sm:text-3xl md:text-[32px] lg:text-[34px] xl:text-[40px] font-black tracking-tight text-brand-600 leading-[1.18] break-words">
+            <h1 className="font-display text-[clamp(1.25rem,3.4vw,2.5rem)] font-black tracking-tight text-brand-600 leading-[1.18] break-words">
               {siteData.hero.headlineLine2}
             </h1>
           </div>

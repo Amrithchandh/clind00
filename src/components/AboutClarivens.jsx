@@ -11,7 +11,7 @@ export default function AboutClarivens() {
 
         {/* Section Heading */}
         <div className="space-y-3 sm:space-y-4">
-          <h2 className="font-display text-xl sm:text-3xl lg:text-4xl font-black tracking-tight text-black leading-[1.16] max-w-3xl">
+          <h2 className="font-display text-[clamp(1.25rem,2.8vw,2.25rem)] font-black tracking-tight text-black leading-[1.16] max-w-3xl">
             DEPENDABLE SOFTWARE <br />
             <span className="font-display font-black text-brand-600">WITHOUT THE HEADACHE.</span>
           </h2>

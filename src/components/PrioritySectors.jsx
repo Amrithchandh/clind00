@@ -12,7 +12,7 @@ export default function PrioritySectors({ onOpenContact }) {
 
         {/* Section Header */}
         <div className="mb-6 sm:mb-8 text-left max-w-3xl space-y-3 sm:space-y-4">
-          <h2 className="font-display text-xl sm:text-3xl lg:text-4xl font-black tracking-tight text-black leading-[1.16]">
+          <h2 className="font-display text-[clamp(1.25rem,2.8vw,2.25rem)] font-black tracking-tight text-black leading-[1.16]">
             PRACTICAL SOLUTIONS FOR <br className="hidden sm:inline" />
             <span className="font-display font-black text-brand-600">GROWING BUSINESSES.</span>
           </h2>
@@ -27,7 +27,7 @@ export default function PrioritySectors({ onOpenContact }) {
               className="bg-white/95 rounded-2xl border border-slate-200/90 p-5 sm:p-7 flex flex-col justify-between text-left h-full shadow-sm"
             >
               <div>
-                <h3 className="font-heading text-lg sm:text-xl xl:text-2xl font-bold tracking-tight text-slate-900 mb-2">
+                <h3 className="font-heading text-lg sm:text-xl xl:text-[21px] font-bold tracking-tight text-slate-900 mb-2 lg:min-h-[3.25rem]">
                   {sector.title}
                 </h3>
                 <p className="font-sans text-xs sm:text-sm text-slate-600 mb-5 sm:mb-6 leading-relaxed">
